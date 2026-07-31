@@ -1,1 +1,96 @@
-Welcome to the combine-for-AI wiki!
+# combine-for-AI
+
+Neutral benchmark harness for AI model quantization experiments: evaluation scripts, configs, metrics, and CSV/JSON/Markdown reports.
+
+> **Note:** This GitHub repo was previously named **`NFL-combine-for-AI`**. Package metadata may still say `nfl-combine-for-ai`. Canonical remote: **`rmems/combine-for-AI`**.
+
+| | |
+|--|--|
+| **Version** | 0.1.0 |
+| **Tip (main)** | `597d9c7` |
+| **PyPI / package name** | `nfl-combine-for-ai` (legacy) |
+| **Former GitHub name** | `NFL-combine-for-AI` |
+| **DeepWiki** | commit `597d9c7c` · 2026-06-19T03:47:17.686283 · [open](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main) |
+| **Repo** | https://github.com/rmems/combine-for-AI |
+| **Live wiki** | https://github.com/rmems/combine-for-AI/wiki |
+
+## Attribution
+
+- **Maintained / mirrored by:** Grok Build: Grok 4.5 (high)
+- **DeepWiki source:** Devin DeepWiki for `rmems/combine-for-AI` @ `main` ([link](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main))
+- **DeepWiki generation commit:** `597d9c7c` (2026-06-19T03:47:17.686283)
+- **Package tip used for footers:** `597d9c7` @ 0.1.0
+
+## Start Here
+
+| Page | Description |
+|------|-------------|
+| [Overview](Overview) | Short hub map + rename note |
+| [Overview](1-Overview) | DeepWiki §1 |
+| [Getting Started](1.1-Getting-Started) | DeepWiki §1.1 |
+| [System Architecture](1.2-System-Architecture) | DeepWiki §1.2 |
+| [Benchmark Engine](2-Benchmark-Engine) | DeepWiki §2 |
+| [Model Manifests](3-Model-Manifests) | DeepWiki §3 |
+| [Scripts and CLI Entrypoints](5-Scripts-and-CLI-Entrypoints) | DeepWiki §5 |
+| [Glossary](8-Glossary) | DeepWiki §8 |
+
+## Quick start
+
+```bash
+python scripts/benchmark.py --config configs/benchmark.sample.json
+```
+
+Full guide: [Getting Started](1.1-Getting-Started).
+
+## All pages
+
+### [Overview](1-Overview)
+
+- [Getting Started](1.1-Getting-Started)
+- [System Architecture](1.2-System-Architecture)
+
+### [Benchmark Engine](2-Benchmark-Engine)
+
+- [Runner and Orchestration](2.1-Runner-and-Orchestration)
+- [Models and Quantization Profiles](2.2-Models-and-Quantization-Profiles)
+- [Datasets](2.3-Datasets)
+- [Metrics Collection](2.4-Metrics-Collection)
+- [Reporting and Output Formats](2.5-Reporting-and-Output-Formats)
+
+### [Model Manifests](3-Model-Manifests)
+
+- [Manifest Schema and Validation](3.1-Manifest-Schema-and-Validation)
+- [Artifact Smoke Validation](3.2-Artifact-Smoke-Validation)
+
+### [Hardware Telemetry](4-Hardware-Telemetry)
+
+- [Telemetry Collection and Serialization](4.1-Telemetry-Collection-and-Serialization)
+- [Upstream Artifact Integration (Corinth Canal and Myelin Accelerator)](4.2-Upstream-Artifact-Integration-Corinth-Canal-and-Myelin-Accelerator)
+
+### [Scripts and CLI Entrypoints](5-Scripts-and-CLI-Entrypoints)
+
+
+### [CI/CD and Workflows](6-CICD-and-Workflows)
+
+
+### [Testing](7-Testing)
+
+- [Manifest and Smoke Tests](7.1-Manifest-and-Smoke-Tests)
+- [Telemetry and Artifact Smoke Tests](7.2-Telemetry-and-Artifact-Smoke-Tests)
+
+### [Glossary](8-Glossary)
+
+
+## Sources
+
+- Package: https://github.com/rmems/combine-for-AI @ `597d9c7`
+- Devin DeepWiki: [rmems/combine-for-AI](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main) (commit `597d9c7c`)
+- Agent: Grok Build: Grok 4.5 (high)
+- Conventions: `llm-wiki-skill` + project `SCHEMA.md`
+
+---
+
+*Last updated: 2026-07-30*
+*Updated by: Grok Build: Grok 4.5 (high)*
+*DeepWiki: Devin · commit `597d9c7c`*
+*Package tip: `597d9c7` (main @ 0.1.0)*

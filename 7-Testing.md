@@ -1,0 +1,125 @@
+<!-- DeepWiki source=rmems/combine-for-AI branch=main locale=en commit=597d9c7c generated_at=2026-06-19T03:47:17.686283 -->
+<!-- Mirrored into GitHub wiki by Grok Build: Grok 4.5 (high); Devin DeepWiki https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main -->
+
+# Testing
+
+<details>
+<summary>Relevant source files</summary>
+
+The following files were used as context for generating this wiki page:
+
+- [tests/test_artifact_smoke.py](https://github.com/rmems/combine-for-AI/blob/main/tests/test_artifact_smoke.py)
+- [tests/test_manifest.py](https://github.com/rmems/combine-for-AI/blob/main/tests/test_manifest.py)
+- [tests/test_smoke.py](https://github.com/rmems/combine-for-AI/blob/main/tests/test_smoke.py)
+- [tests/test_telemetry.py](https://github.com/rmems/combine-for-AI/blob/main/tests/test_telemetry.py)
+
+</details>
+
+
+
+The testing suite for `combine-for-AI` is designed to ensure the integrity of model manifests, the accuracy of hardware telemetry collection, and the reliability of the benchmarking pipeline. The suite utilizes `pytest` and covers everything from unit-level Pydantic validation to end-to-end "smoke" benchmarks that exercise the full runner logic.
+
+### Testing Architecture
+
+The test suite is partitioned into two primary functional areas:
+1.  **Core Manifest and Pipeline Validation**: Ensures that model definitions (`ModelManifest`) are valid and that the benchmarking runner can execute a full pass using mock models.
+2.  **Telemetry and Artifact Smoke Testing**: Validates the collection of system metrics (CPU, GPU, and upstream artifacts) and the specific logic used to verify that model artifacts exist and are ready for evaluation.
+
+The following diagram illustrates how the test modules interface with the system components:
+
+**Test Suite to Code Entity Mapping**
+```mermaid
+graph TD
+    subgraph "Testing Space"
+        TM["tests/test_manifest.py"]
+        TS["tests/test_smoke.py"]
+        TT["tests/test_telemetry.py"]
+        TA["tests/test_artifact_smoke.py"]
+    end
+
+    subgraph "Code Entity Space"
+        MM["nfl_combine_for_ai/manifest.py: ModelManifest"]
+        BR["benchmarks/runner.py: run_benchmarks()"]
+        BT["benchmarks/telemetry.py: TelemetrySnapshot"]
+        AS["benchmarks/artifact_smoke.py: run_artifact_smoke()"]
+        MA["benchmarks/models.py: MockModelAdapter"]
+    end
+
+    TM -->|Validates| MM
+    TS -->|Exercises| BR
+    TS -->|Uses| MA
+    TT -->|Validates| BT
+    TA -->|Exercises| AS
+```
+Sources: [tests/test_manifest.py:10-20](https://github.com/rmems/combine-for-AI/blob/main/tests/test_manifest.py), [tests/test_smoke.py:10-15](https://github.com/rmems/combine-for-AI/blob/main/tests/test_smoke.py), [tests/test_telemetry.py:9-20](https://github.com/rmems/combine-for-AI/blob/main/tests/test_telemetry.py), [tests/test_artifact_smoke.py:7-8](https://github.com/rmems/combine-for-AI/blob/main/tests/test_artifact_smoke.py)
+
+---
+
+### Manifest and Smoke Tests
+
+This module focuses on the structural integrity of the configuration system and the basic execution flow of the benchmark runner.
+
+*   **Manifest Validation**: Tests in `tests/test_manifest.py` verify that the `ModelManifest` [nfl_combine_for_ai/manifest.py:15](https://github.com/rmems/combine-for-AI/blob/main/nfl_combine_for_ai/manifest.py) correctly handles various formats like GGUF and Safetensors. It ensures that the `dispatch_artifact()` [nfl_combine_for_ai/manifest.py:17](https://github.com/rmems/combine-for-AI/blob/main/nfl_combine_for_ai/manifest.py) logic correctly routes models to their respective runtime formats (e.g., `generated_awq` vs `safetensors_hf`).
+*   **Pipeline Smoke Tests**: `tests/test_smoke.py` uses the `MockModelAdapter` [benchmarks/models.py:13](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/models.py) to run a complete benchmark pass without requiring a GPU. This validates the `run_benchmarks()` [benchmarks/runner.py:15](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py) entrypoint, including dataset loading via `JsonlDatasetLoader` [benchmarks/datasets.py:11](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/datasets.py) and report generation.
+
+For details, see [Manifest and Smoke Tests](7.1-Manifest-and-Smoke-Tests).
+
+Sources: [tests/test_manifest.py:62-170](https://github.com/rmems/combine-for-AI/blob/main/tests/test_manifest.py), [tests/test_smoke.py:141-190](https://github.com/rmems/combine-for-AI/blob/main/tests/test_smoke.py)
+
+---
+
+### Telemetry and Artifact Smoke Tests
+
+This module focuses on hardware-level data collection and the validation of physical model artifacts.
+
+*   **Telemetry Collection**: `tests/test_telemetry.py` validates the `TelemetrySnapshot` [benchmarks/telemetry.py:15](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/telemetry.py) structure. It ensures that `collect_system_snapshot()` [benchmarks/telemetry.py:16](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/telemetry.py) captures OS and Python metadata and that `merge_upstream_artifacts()` [benchmarks/telemetry.py:17](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/telemetry.py) correctly integrates data from external sources like `CorinthCanalArtifact` [benchmarks/telemetry.py:10](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/telemetry.py).
+*   **Artifact Smoke Testing**: `tests/test_artifact_smoke.py` tests the logic for verifying that files described in a manifest actually exist on disk. It exercises `select_artifact_for_smoke()` [benchmarks/artifact_smoke.py:7](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/artifact_smoke.py) to ensure the system correctly prioritizes generated artifacts (like AWQ) over source artifacts when available.
+
+The following diagram maps the telemetry data flow from hardware to serialized output:
+
+**Telemetry Data Flow Validation**
+```mermaid
+graph LR
+    subgraph "Natural Language Space"
+        H["Hardware Metrics"]
+        U["Upstream Data"]
+        R["Final Report"]
+    end
+
+    subgraph "Code Entity Space"
+        CS["collect_system_snapshot()"]
+        MA["merge_upstream_artifacts()"]
+        TD["telemetry_to_dict()"]
+        WJ["write_telemetry_json()"]
+    end
+
+    H --> CS
+    U --> MA
+    CS --> TD
+    MA --> TD
+    TD --> WJ
+    WJ --> R
+```
+Sources: [tests/test_telemetry.py:46-51](https://github.com/rmems/combine-for-AI/blob/main/tests/test_telemetry.py), [tests/test_telemetry.py:92-101](https://github.com/rmems/combine-for-AI/blob/main/tests/test_telemetry.py), [tests/test_telemetry.py:123-145](https://github.com/rmems/combine-for-AI/blob/main/tests/test_telemetry.py), [tests/test_telemetry.py:202-207](https://github.com/rmems/combine-for-AI/blob/main/tests/test_telemetry.py)
+
+For details, see [Telemetry and Artifact Smoke Tests](7.2-Telemetry-and-Artifact-Smoke-Tests).
+
+---
+
+### Summary Table of Test Modules
+
+| Test File | Target Component | Key Classes/Functions Tested |
+| :--- | :--- | :--- |
+| `test_manifest.py` | `nfl_combine_for_ai/manifest.py` | `ModelManifest`, `dispatch_artifact`, `load_manifest` |
+| `test_smoke.py` | `benchmarks/runner.py` | `run_benchmarks`, `MetricsAccumulator`, `MockModelAdapter` |
+| `test_telemetry.py` | `benchmarks/telemetry.py` | `TelemetrySnapshot`, `merge_upstream_artifacts`, `telemetry_to_dict` |
+| `test_artifact_smoke.py` | `benchmarks/artifact_smoke.py` | `run_artifact_smoke`, `select_artifact_for_smoke` |
+
+Sources: [tests/test_manifest.py:10-20](https://github.com/rmems/combine-for-AI/blob/main/tests/test_manifest.py), [tests/test_smoke.py:10-15](https://github.com/rmems/combine-for-AI/blob/main/tests/test_smoke.py), [tests/test_telemetry.py:9-20](https://github.com/rmems/combine-for-AI/blob/main/tests/test_telemetry.py), [tests/test_artifact_smoke.py:7-8](https://github.com/rmems/combine-for-AI/blob/main/tests/test_artifact_smoke.py)
+
+---
+
+*Last updated: 2026-07-30*
+*Updated by: Grok Build: Grok 4.5 (high)*
+*Sources: package tip `597d9c7` (main @ 0.1.0); Devin DeepWiki (`597d9c7c`, generated 2026-06-19T03:47:17.686283) — [DeepWiki page](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)*
+*Former repo/package name: `NFL-combine-for-AI` → current: `rmems/combine-for-AI`*
