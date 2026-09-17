@@ -9,7 +9,7 @@ Neutral benchmark harness for AI model quantization experiments: evaluation scri
 | **Version** | 0.1.0 |
 | **Tip (main)** | `c17c2e0` |
 | **PyPI / package name** | `combine-for-ai` (was `nfl-combine-for-ai`) |
-| **Former GitHub name** | `combine-for-AI` |
+| **Former GitHub name** | `NFL-combine-for-AI` |
 | **DeepWiki** | commit `597d9c7c` · 2026-06-19T03:47:17.686283 · [open](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main) |
 | **Repo** | https://github.com/rmems/combine-for-AI |
 | **Live wiki** | https://github.com/rmems/combine-for-AI/wiki |
