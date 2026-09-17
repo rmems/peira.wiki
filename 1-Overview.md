@@ -16,13 +16,13 @@ The following files were used as context for generating this wiki page:
 
 
 
-The `NFL-combine-for-AI` project is a neutral benchmark harness designed for AI model quantization experiments. It provides a standardized environment to evaluate model performance, hardware efficiency, and neuromorphic metrics across various quantization formats and hardware backends.
+The `combine-for-AI` project is a neutral benchmark harness designed for AI model quantization experiments. It provides a standardized environment to evaluate model performance, hardware efficiency, and neuromorphic metrics across various quantization formats and hardware backends.
 
 The project acts as the evaluation layer for the broader ecosystem, consuming model manifests and producing structured telemetry and performance reports.
 
 ## Purpose and Scope
 
-The primary goal of `NFL-combine-for-AI` is to provide a "neutral ground" for benchmarking. It decouples the evaluation logic from the specific implementation of quantization kernels or model-specific recipes.
+The primary goal of `combine-for-AI` is to provide a "neutral ground" for benchmarking. It decouples the evaluation logic from the specific implementation of quantization kernels or model-specific recipes.
 
 ### Key Design Principles
 
@@ -70,10 +70,10 @@ The codebase is organized into functional packages that separate the core librar
 
 | Directory | Purpose | Key Entities |
 | :--- | :--- | :--- |
-| `src/` | Core library logic | `manifest.py` |
-| `benchmarks/` | Benchmarking engine | `runner.py`, `telemetry.py`, `metrics.py` |
-| `scripts/` | CLI entrypoints | `benchmark.py`, `run_artifact_smoke.py` |
-| `configs/` | JSON manifests and configs | `benchmark.sample.json`, `manifests/*.json` |
+| `src/combine_for_ai/` | Core library logic | `manifest.py`, `goz_import.py` |
+| `benchmarks/` | Benchmarking engine | `runner.py`, `telemetry.py`, `metrics.py`, `jsonio.py` |
+| `scripts/` | CLI entrypoints | `benchmark.py`, `run_artifact_smoke.py`, `import_goz_experiment.py` |
+| `configs/` | JSON/YAML manifests and configs | `benchmark.sample.json`, `manifests/*.json`, `manifests/*.yaml` |
 | `reports/` | Output directory | `json/`, `csv/`, `telemetry/` |
 
 **Figure 2: Component Relationship Map**
@@ -86,7 +86,7 @@ graph LR
         MA["myelin-accelerator"]
     end
 
-    subgraph "NFL-Combine Harness"
+    subgraph "combine-for-AI Harness"
         direction TB
         subgraph "benchmarks/ Package"
             TR["runner.py"]
@@ -125,10 +125,12 @@ For details, see [System Architecture](1.2-System-Architecture).
 *   **Model Manifests**: Reference for the Pydantic schemas in `manifest.py` and the dispatch logic.
 *   **Hardware Telemetry**: Deep dive into `telemetry.py` and the integration with `pynvml` and upstream artifacts.
 *   **CI/CD**: Documentation on GitHub Actions workflows for manifest ingestion and smoke testing.
+*   **grok-ozempic Import**: `scripts/import_goz_experiment.py` + `src/combine_for_ai/goz_import.py` import upstream experiment JSON into combine rows — see [Scripts and CLI Entrypoints](5-Scripts-and-CLI-Entrypoints).
+*   **Technical Debt Register**: [`docs/TECH_DEBT.md`](https://github.com/rmems/combine-for-AI/blob/main/docs/TECH_DEBT.md) is a ranked, evidence-first inventory of confirmed defects and follow-ups (statuses: open / in review / done). Every entry was reproduced, not inferred.
 
 ---
 
-*Last updated: 2026-07-30*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: package tip `597d9c7` (main @ 0.1.0); Devin DeepWiki (`597d9c7c`, generated 2026-06-19T03:47:17.686283) — [DeepWiki page](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)*
-*Former repo/package name: `NFL-combine-for-AI` → current: `rmems/combine-for-AI`*
+*Sources: package tip `c17c2e0` (main @ 0.1.0); Devin DeepWiki (`597d9c7c`, generated 2026-06-19T03:47:17.686283) — [DeepWiki page](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)*
+*Former names: repo `NFL-combine-for-AI` → `rmems/combine-for-AI`; package `nfl-combine-for-ai` → `combine-for-ai` (module `nfl_combine_for_ai` → `combine_for_ai`)*

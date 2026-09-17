@@ -15,7 +15,7 @@ The following files were used as context for generating this wiki page:
 
 
 
-The Benchmark Engine is the core subsystem of the `NFL-combine-for-AI` repository. It provides a structured harness for evaluating Large Language Models (LLMs) across various quantization profiles and datasets. The engine is designed to be a "neutral harness," focusing on the orchestration of runs, collection of hardware and software telemetry, and the persistence of standardized metrics.
+The Benchmark Engine is the core subsystem of the `combine-for-AI` repository. It provides a structured harness for evaluating Large Language Models (LLMs) across various quantization profiles and datasets. The engine is designed to be a "neutral harness," focusing on the orchestration of runs, collection of hardware and software telemetry, and the persistence of standardized metrics.
 
 ### System Overview
 
@@ -116,7 +116,7 @@ The following table maps high-level system concepts to their specific implementa
 
 ---
 
-*Last updated: 2026-07-30*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: package tip `597d9c7` (main @ 0.1.0); Devin DeepWiki (`597d9c7c`, generated 2026-06-19T03:47:17.686283) — [DeepWiki page](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)*
-*Former repo/package name: `NFL-combine-for-AI` → current: `rmems/combine-for-AI`*
+*Sources: package tip `c17c2e0` (main @ 0.1.0); Devin DeepWiki (`597d9c7c`, generated 2026-06-19T03:47:17.686283) — [DeepWiki page](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)*
+*Former names: repo `NFL-combine-for-AI` → `rmems/combine-for-AI`; package `nfl-combine-for-ai` → `combine-for-ai` (module `nfl_combine_for_ai` → `combine_for_ai`)*

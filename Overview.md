@@ -2,7 +2,7 @@
 
 Neutral benchmark harness for AI model quantization experiments (**combine-for-AI**).
 
-> **Rename:** formerly **`NFL-combine-for-AI`** on GitHub. Package name in `pyproject.toml` may still be `nfl-combine-for-ai`. Use **`rmems/combine-for-AI`** for remotes and DeepWiki.
+> **Renames:** repo `NFL-combine-for-AI` → **`rmems/combine-for-AI`**; PyPI package and console script `nfl-combine-for-ai` → **`combine-for-ai`**; Python module `nfl_combine_for_ai` → **`combine_for_ai`** (#27).
 
 ## Hub map
 
@@ -23,12 +23,12 @@ Neutral benchmark harness for AI model quantization experiments (**combine-for-A
 |------|--------|
 | Wiki maintenance / mirror | **Grok Build: Grok 4.5 (high)** |
 | Generated outline & page body | **Devin DeepWiki** ([open](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)) |
-| Package source of truth | https://github.com/rmems/combine-for-AI @ `597d9c7` |
+| Package source of truth | https://github.com/rmems/combine-for-AI @ `c17c2e0` |
 
 ---
 
-*Last updated: 2026-07-30*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
 *DeepWiki: Devin · commit `597d9c7c` (2026-06-19T03:47:17.686283)*
-*Package tip reference: `597d9c7` (main @ 0.1.0)*
-*Former name: `NFL-combine-for-AI`*
+*Package tip reference: `c17c2e0` (main @ 0.1.0)*
+*Former name: `NFL-combine-for-AI`; former package `nfl-combine-for-ai`*

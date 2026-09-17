@@ -29,4 +29,4 @@
 *Grok Build: Grok 4.5 (high)*
 *Devin DeepWiki `597d9c7c`*
 *tip `597d9c7`*
-*was `NFL-combine-for-AI`*
+*was `combine-for-AI`*

@@ -38,7 +38,7 @@ graph TD
     end
 
     subgraph "Code Entity Space"
-        MM["nfl_combine_for_ai/manifest.py: ModelManifest"]
+        MM["combine_for_ai/manifest.py: ModelManifest"]
         BR["benchmarks/runner.py: run_benchmarks()"]
         BT["benchmarks/telemetry.py: TelemetrySnapshot"]
         AS["benchmarks/artifact_smoke.py: run_artifact_smoke()"]
@@ -59,7 +59,7 @@ Sources: [tests/test_manifest.py:10-20](https://github.com/rmems/combine-for-AI/
 
 This module focuses on the structural integrity of the configuration system and the basic execution flow of the benchmark runner.
 
-*   **Manifest Validation**: Tests in `tests/test_manifest.py` verify that the `ModelManifest` [nfl_combine_for_ai/manifest.py:15](https://github.com/rmems/combine-for-AI/blob/main/nfl_combine_for_ai/manifest.py) correctly handles various formats like GGUF and Safetensors. It ensures that the `dispatch_artifact()` [nfl_combine_for_ai/manifest.py:17](https://github.com/rmems/combine-for-AI/blob/main/nfl_combine_for_ai/manifest.py) logic correctly routes models to their respective runtime formats (e.g., `generated_awq` vs `safetensors_hf`).
+*   **Manifest Validation**: Tests in `tests/test_manifest.py` verify that the `ModelManifest` [src/combine_for_ai/manifest.py:15](https://github.com/rmems/combine-for-AI/blob/main/src/combine_for_ai/manifest.py) correctly handles various formats like GGUF and Safetensors. It ensures that the `dispatch_artifact()` [src/combine_for_ai/manifest.py:17](https://github.com/rmems/combine-for-AI/blob/main/src/combine_for_ai/manifest.py) logic correctly routes models to their respective runtime formats (e.g., `generated_awq` vs `safetensors_hf`).
 *   **Pipeline Smoke Tests**: `tests/test_smoke.py` uses the `MockModelAdapter` [benchmarks/models.py:13](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/models.py) to run a complete benchmark pass without requiring a GPU. This validates the `run_benchmarks()` [benchmarks/runner.py:15](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py) entrypoint, including dataset loading via `JsonlDatasetLoader` [benchmarks/datasets.py:11](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/datasets.py) and report generation.
 
 For details, see [Manifest and Smoke Tests](7.1-Manifest-and-Smoke-Tests).
@@ -110,7 +110,12 @@ For details, see [Telemetry and Artifact Smoke Tests](7.2-Telemetry-and-Artifact
 
 | Test File | Target Component | Key Classes/Functions Tested |
 | :--- | :--- | :--- |
-| `test_manifest.py` | `nfl_combine_for_ai/manifest.py` | `ModelManifest`, `dispatch_artifact`, `load_manifest` |
+| `test_manifest.py` | `combine_for_ai/manifest.py` | `ModelManifest`, `dispatch_artifact`, `load_manifest` |
+| `test_yaml_manifest.py` | `combine_for_ai/manifest.py` | YAML manifest parsing, `.yaml`/`.yml` handling |
+| `test_goz1.py` | `combine_for_ai/manifest.py`, `benchmarks/artifact_smoke.py` | GOZ1 header sniffing, fail-closed selection, `goz1` report fields |
+| `test_goz_import.py` | `combine_for_ai/goz_import.py` | Multiblock / route-preservation import, `ImportedExperimentRow` |
+| `test_lambada.py` | `benchmarks/lambada/loader.py` | Synthetic cloze loader, `sample_size` validation |
+| `test_reporting_json_safety.py` | `benchmarks/jsonio.py` | `json_safe`, `write_json` standard-JSON guarantee |
 | `test_smoke.py` | `benchmarks/runner.py` | `run_benchmarks`, `MetricsAccumulator`, `MockModelAdapter` |
 | `test_telemetry.py` | `benchmarks/telemetry.py` | `TelemetrySnapshot`, `merge_upstream_artifacts`, `telemetry_to_dict` |
 | `test_artifact_smoke.py` | `benchmarks/artifact_smoke.py` | `run_artifact_smoke`, `select_artifact_for_smoke` |
@@ -119,7 +124,7 @@ Sources: [tests/test_manifest.py:10-20](https://github.com/rmems/combine-for-AI/
 
 ---
 
-*Last updated: 2026-07-30*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: package tip `597d9c7` (main @ 0.1.0); Devin DeepWiki (`597d9c7c`, generated 2026-06-19T03:47:17.686283) — [DeepWiki page](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)*
-*Former repo/package name: `NFL-combine-for-AI` → current: `rmems/combine-for-AI`*
+*Sources: package tip `c17c2e0` (main @ 0.1.0); Devin DeepWiki (`597d9c7c`, generated 2026-06-19T03:47:17.686283) — [DeepWiki page](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)*
+*Former names: repo `NFL-combine-for-AI` → `rmems/combine-for-AI`; package `nfl-combine-for-ai` → `combine-for-ai` (module `nfl_combine_for_ai` → `combine_for_ai`)*

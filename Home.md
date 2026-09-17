@@ -2,14 +2,14 @@
 
 Neutral benchmark harness for AI model quantization experiments: evaluation scripts, configs, metrics, and CSV/JSON/Markdown reports.
 
-> **Note:** This GitHub repo was previously named **`NFL-combine-for-AI`**. Package metadata may still say `nfl-combine-for-ai`. Canonical remote: **`rmems/combine-for-AI`**.
+> **Renames (2026-08):** repo `NFL-combine-for-AI` → **`rmems/combine-for-AI`**; PyPI package and console script `nfl-combine-for-ai` → **`combine-for-ai`**; Python module `nfl_combine_for_ai` → **`combine_for_ai`**.
 
 | | |
 |--|--|
 | **Version** | 0.1.0 |
-| **Tip (main)** | `597d9c7` |
-| **PyPI / package name** | `nfl-combine-for-ai` (legacy) |
-| **Former GitHub name** | `NFL-combine-for-AI` |
+| **Tip (main)** | `c17c2e0` |
+| **PyPI / package name** | `combine-for-ai` (was `nfl-combine-for-ai`) |
+| **Former GitHub name** | `combine-for-AI` |
 | **DeepWiki** | commit `597d9c7c` · 2026-06-19T03:47:17.686283 · [open](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main) |
 | **Repo** | https://github.com/rmems/combine-for-AI |
 | **Live wiki** | https://github.com/rmems/combine-for-AI/wiki |
@@ -37,7 +37,9 @@ Neutral benchmark harness for AI model quantization experiments: evaluation scri
 ## Quick start
 
 ```bash
+uv sync
 python scripts/benchmark.py --config configs/benchmark.sample.json
+# or, once installed: combine-for-ai --config configs/benchmark.sample.json
 ```
 
 Full guide: [Getting Started](1.1-Getting-Started).
@@ -83,14 +85,14 @@ Full guide: [Getting Started](1.1-Getting-Started).
 
 ## Sources
 
-- Package: https://github.com/rmems/combine-for-AI @ `597d9c7`
+- Package: https://github.com/rmems/combine-for-AI @ `c17c2e0`
 - Devin DeepWiki: [rmems/combine-for-AI](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main) (commit `597d9c7c`)
 - Agent: Grok Build: Grok 4.5 (high)
 - Conventions: `llm-wiki-skill` + project `SCHEMA.md`
 
 ---
 
-*Last updated: 2026-07-30*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
 *DeepWiki: Devin · commit `597d9c7c`*
-*Package tip: `597d9c7` (main @ 0.1.0)*
+*Package tip: `c17c2e0` (main @ 0.1.0)*

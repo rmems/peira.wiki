@@ -18,7 +18,7 @@ The following files were used as context for generating this wiki page:
 
 
 
-This page provides a technical reference for the user-facing scripts and Command Line Interface (CLI) entrypoints in the `NFL-combine-for-AI` repository. These scripts serve as the primary interface for orchestrating full benchmark suites, validating specific model artifacts via manifests, and performing lightweight smoke tests to verify environment integrity.
+This page provides a technical reference for the user-facing scripts and Command Line Interface (CLI) entrypoints in the `combine-for-AI` repository. These scripts serve as the primary interface for orchestrating full benchmark suites, validating specific model artifacts via manifests, and performing lightweight smoke tests to verify environment integrity.
 
 ## Entrypoint Overview
 
@@ -27,9 +27,11 @@ The repository provides several scripts categorized by their use case:
 | Script | Purpose | Core Dependency |
 |:---|:---|:---|
 | `scripts/benchmark.py` | Production entrypoint for full benchmark runs. | `benchmarks/cli.py` |
+| `combine-for-ai` (console script) | Installed entrypoint — same as `scripts/benchmark.py`. | `combine_for_ai:main` |
 | `scripts/run_artifact_smoke.py` | Validates a specific artifact from a manifest. | `benchmarks/artifact_smoke.py` |
 | `scripts/run_smoke_benchmark.py` | End-to-end system test with ephemeral data. | `benchmarks/runner.py` |
 | `scripts/run_smoke_benchmark.sh` | Shell wrapper for artifact validation using `uv`. | `scripts/run_artifact_smoke.py` |
+| `scripts/import_goz_experiment.py` | Import grok-ozempic experiment JSON into combine report rows. | `src/combine_for_ai/goz_import.py` |
 
 ### Data Flow: CLI to Runner
 
@@ -135,7 +137,40 @@ Sources: `[scripts/run_smoke_benchmark.sh:1-23](https://github.com/rmems/combine
 
 ---
 
-*Last updated: 2026-07-30*
+## grok-ozempic Experiment Import (`import_goz_experiment.py`)
+
+Imports grok-ozempic experiment JSON into combine-normalized report rows without
+re-running experiments. Format ownership stays in `rmems/grok-ozempic`.
+
+Supported inputs:
+*   Multiblock residual-fidelity `metrics.json` (schema `grok_ozempic.multiblock_metrics.v1`) — one row per block per arm
+*   Single-block route-preservation reports (schema `grok_ozempic.route_preservation.v1`)
+
+Each `ImportedExperimentRow` carries `schema`, `experiment_kind`, `arm`,
+`block_index`, and the nullable science fields (`route_top1_agreement`,
+`route_top2_agreement`, `block_output_cosine`, `resid_in_drift`,
+`expert_load_js`, `scale_source`, `goz1_version`, `sparsity`).
+
+```bash
+python scripts/import_goz_experiment.py \
+  --input /path/to/grok-ozempic/reports/.../metrics.json \
+  --output-dir reports \
+  --arms expert_only,fp16_control
+```
+
+| Argument | Default | Description |
+|:---|:---|:---|
+| `--input` / `-i` | (Required) | Path to grok-ozempic experiment JSON |
+| `--output-dir` / `-o` | `reports` | Target directory; writes `<run_id>.goz-import.json` / `.csv` |
+| `--arms` | `expert_only,fp16_control` | Comma-separated multiblock arms to import |
+| `--formats` | `json,csv` | Output formats |
+| `--run-id` | (timestamped) | Optional run id |
+
+Sources: `[scripts/import_goz_experiment.py](https://github.com/rmems/combine-for-AI/blob/main/scripts/import_goz_experiment.py)`, `[src/combine_for_ai/goz_import.py](https://github.com/rmems/combine-for-AI/blob/main/src/combine_for_ai/goz_import.py)`
+
+---
+
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: package tip `597d9c7` (main @ 0.1.0); Devin DeepWiki (`597d9c7c`, generated 2026-06-19T03:47:17.686283) — [DeepWiki page](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)*
-*Former repo/package name: `NFL-combine-for-AI` → current: `rmems/combine-for-AI`*
+*Sources: package tip `c17c2e0` (main @ 0.1.0); Devin DeepWiki (`597d9c7c`, generated 2026-06-19T03:47:17.686283) — [DeepWiki page](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)*
+*Former names: repo `NFL-combine-for-AI` → `rmems/combine-for-AI`; package `nfl-combine-for-ai` → `combine-for-ai` (module `nfl_combine_for_ai` → `combine_for_ai`)*

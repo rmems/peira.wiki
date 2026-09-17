@@ -17,46 +17,52 @@ The following files were used as context for generating this wiki page:
 
 
 
-This page documents the automated pipelines and GitHub Actions workflows that ensure code quality, manifest integrity, and benchmark reliability for the NFL-combine-for-AI project. The system utilizes four distinct workflows to handle everything from standard unit testing to hardware-specific benchmark dispatching.
+This page documents the automated pipelines and GitHub Actions workflows that ensure code quality, manifest integrity, and benchmark reliability for combine-for-AI. The system uses four workflows covering standard unit testing, manifest ingestion, and hardware-specific benchmark dispatching.
+
+> **2026-09 refresh (#31):** all four workflows now declare least-privilege
+> `permissions: contents: read`, use concurrency groups that cancel superseded
+> PR runs while giving every `main` push its own group (grouped by commit SHA,
+> so no merge can displace another's verification), and `manifest-ingestion` /
+> `mini-eval-smoke` also run on `main` so the checks that gate a merge re-run
+> on the merge result. The `ci.yml` push filter is `main` only — the old
+> `issue-*` branch filter matched no branch name this repo actually uses.
 
 ## Overview of CI/CD Infrastructure
 
-The project uses `uv` for dependency management and environment synchronization across all runners. All workflows rely on the `.python-version` file to maintain environment consistency [.github/workflows/ci.yml:25-25](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/ci.yml).
+The project uses `uv` for dependency management and environment synchronization across all runners. All workflows rely on the `.python-version` file (Python 3.14) to maintain environment consistency. `uv` 0.6.x is installed via `astral-sh/setup-uv@v5`, and dependencies are synced with `uv sync --frozen`.
 
 ### Workflow Summary
 
 | Workflow | Trigger | Primary Purpose |
 | :--- | :--- | :--- |
-| `ci.yml` | Push/PR to `main` | Core testing and linting. |
-| `manifest-ingestion.yml` | PR to `main` | Pydantic schema validation for model manifests. |
-| `mini-eval-smoke.yml` | PR to `main` | End-to-end pipeline validation (CPU-only). |
-| `benchmark-smoke.yml` | Manual Dispatch | Hardware benchmarks with artifact persistence. |
+| `ci.yml` | Push to `main` / PR to `main` | Core testing **and linting** (ruff gates the job). |
+| `manifest-ingestion.yml` | Push to `main` / PR to `main` | Pydantic schema validation for model manifests. |
+| `mini-eval-smoke.yml` | Push to `main` / PR to `main` | End-to-end pipeline validation (CPU-only). |
+| `benchmark-smoke.yml` | Manual dispatch | Hardware benchmarks with artifact persistence. |
 
 ---
 
-## Core Testing (ci.yml)
+## Core Testing and Linting (ci.yml)
 
-The `CI` workflow serves as the primary gatekeeper for code quality. It executes on every push to the `main` branch or branches matching `issue-*`, as well as all pull requests targeting `main` [.github/workflows/ci.yml:3-7](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/ci.yml).
+The `test-and-lint` job is the primary gatekeeper for code quality:
 
-### Execution Flow
-1. **Environment Setup**: Installs `uv` version `0.6.x` and syncs dependencies using `uv sync --frozen` [.github/workflows/ci.yml:16-28](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/ci.yml).
-2. **Unit Tests**: Runs `pytest` across the entire suite [.github/workflows/ci.yml:30-31](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/ci.yml).
-3. **CLI Verification**: Executes `scripts/run_smoke_benchmark.py --help` to ensure the primary entry point is not broken by dependency changes [.github/workflows/ci.yml:33-34](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/ci.yml).
-
-**Sources:** [.github/workflows/ci.yml:1-35](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/ci.yml)
+1. **Environment Setup**: Installs `uv` 0.6.x and syncs with `uv sync --frozen` (Python from `.python-version`).
+2. **Ruff lint**: `uv run ruff check .` — the rule set is pinned explicitly in `pyproject.toml` (`E4/E7/E9/F/W/B/C4/PIE`; import sorting `I` deliberately excluded for a later mechanical pass), so a ruff upgrade cannot silently widen or narrow the gate.
+3. **Unit Tests**: `uv run pytest -q` across the entire suite.
+4. **CLI Verification**: `scripts/run_smoke_benchmark.py --help` to ensure the primary entry point is not broken by dependency changes.
 
 ---
 
 ## Manifest Ingestion and Validation (manifest-ingestion.yml)
 
-This workflow focuses specifically on the integrity of the `ModelManifest` system. It ensures that any new manifests added to `configs/manifests` adhere to the Pydantic schemas defined in `src/nfl_combine_for_ai/manifest.py`.
+This workflow focuses specifically on the integrity of the `ModelManifest` system. It ensures that any new manifests added to `configs/manifests` adhere to the Pydantic schemas defined in `src/combine_for_ai/manifest.py`.
 
 ### Validation Logic
 The workflow performs four distinct validation stages:
-1. **Regression Testing**: Runs `tests/test_manifest.py` [.github/workflows/manifest-ingestion.yml:28-29](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/manifest-ingestion.yml).
-2. **Schema Round-trip**: Iterates through all files in `configs/manifests` and attempts to load them using `load_manifest()` [.github/workflows/manifest-ingestion.yml:31-39](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/manifest-ingestion.yml).
-3. **Negative Testing**: Specifically verifies that missing required fields (like `model_name`) trigger a `ValidationError` [.github/workflows/manifest-ingestion.yml:56-69](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/manifest-ingestion.yml).
-4. **Dispatch Logic**: Validates the `dispatch_artifact()` function to ensure that different `ArtifactFormat` types (GGUF, Safetensors, AWQ) map to the correct internal tags [.github/workflows/manifest-ingestion.yml:70-93](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/manifest-ingestion.yml).
+1. **Regression Testing**: Runs `tests/test_manifest.py`.
+2. **Schema Round-trip**: Iterates through all `*.json` files in `configs/manifests` and loads each with `combine_for_ai.manifest.load_manifest()`.
+3. **Negative Testing**: Verifies that a manifest missing `model_name` raises `ValidationError` with a clear message.
+4. **Dispatch Logic**: Validates `dispatch_artifact()` — `ArtifactFormat.GGUF` → `gguf`, `SAFETENSORS`/`HF` → `safetensors_hf`, generated `AWQ` → `generated_awq`.
 
 ### Manifest Logic Mapping
 The following diagram illustrates how the workflow validates the transition from raw JSON to validated Python objects.
@@ -65,7 +71,7 @@ The following diagram illustrates how the workflow validates the transition from
 ```mermaid
 graph TD
     subgraph "Natural Language Space"
-        A["JSON Configuration File"]
+        A["Manifest File (JSON/YAML)"]
         B["Validation Rules"]
         C["Dispatch Rules"]
     end
@@ -84,7 +90,6 @@ graph TD
         I --> G
     end
 ```
-**Sources:** [.github/workflows/manifest-ingestion.yml:1-94](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/manifest-ingestion.yml), [src/nfl_combine_for_ai/manifest.py:1-100](https://github.com/rmems/combine-for-AI/blob/main/src/nfl_combine_for_ai/manifest.py)
 
 ---
 
@@ -93,11 +98,9 @@ graph TD
 The `Mini Eval Smoke` workflow provides a lightweight, non-GPU check of the entire benchmarking pipeline. It ensures that changes to the runner or reporting logic do not break the "happy path."
 
 ### Pipeline Verification
-1. **End-to-End Tests**: Executes `tests/test_smoke.py` [.github/workflows/mini-eval-smoke.yml:28-29](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/mini-eval-smoke.yml).
-2. **Execution Check**: Runs `scripts/run_smoke_benchmark.py` with the `--output-dir` set to `reports/smoke` [.github/workflows/mini-eval-smoke.yml:31-32](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/mini-eval-smoke.yml).
-3. **Artifact Verification**: Uses shell `test` commands to verify that both `.json` and `.csv` files were successfully generated in the expected subdirectories [.github/workflows/mini-eval-smoke.yml:34-41](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/mini-eval-smoke.yml).
-
-**Sources:** [.github/workflows/mini-eval-smoke.yml:1-41](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/mini-eval-smoke.yml)
+1. **End-to-End Tests**: Executes `tests/test_smoke.py`.
+2. **Execution Check**: Runs `scripts/run_smoke_benchmark.py` with `--output-dir reports/smoke`.
+3. **Artifact Verification**: Uses shell `test` commands to verify that both `.json` and `.csv` files were successfully generated in the expected subdirectories.
 
 ---
 
@@ -106,46 +109,19 @@ The `Mini Eval Smoke` workflow provides a lightweight, non-GPU check of the enti
 The `Benchmark Smoke` workflow is a manually triggered pipeline (`workflow_dispatch`) designed for more intensive checks and artifact generation.
 
 ### Input Parameters
-The workflow accepts three optional inputs [.github/workflows/benchmark-smoke.yml:5-17](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/benchmark-smoke.yml):
+The workflow accepts three optional inputs:
 * `manifest_path`: Local path to a manifest file.
 * `artifact_url`: Remote URL for a manifest artifact.
 * `output_formats`: Comma-separated string (default: `json,csv`).
 
 ### Implementation and Persistence
-* **Execution**: It runs `scripts/run_smoke_benchmark.py` and maps the `OUTPUT_FORMATS` environment variable to the script's `--formats` argument [.github/workflows/benchmark-smoke.yml:41-46](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/benchmark-smoke.yml).
-* **Artifact Upload**: It uses `actions/upload-artifact@v4` to persist results. JSON reports are uploaded from `reports/smoke/json/*.json` and CSV reports from `reports/smoke/csv/*.csv` [.github/workflows/benchmark-smoke.yml:48-63](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/benchmark-smoke.yml).
-* **Manifest Inspection**: If a `manifest_path` is provided, the workflow runs an inline Python snippet to verify the manifest can be loaded via `load_manifest()` and prints the `model_name` [.github/workflows/benchmark-smoke.yml:64-83](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/benchmark-smoke.yml).
-
-### Benchmark Execution Logic
-The diagram below shows the relationship between the GitHub Action, the CLI script, and the resulting artifacts.
-
-**Diagram: Benchmark Dispatch and Artifact Flow**
-```mermaid
-graph LR
-    subgraph "Natural Language Space"
-        Trigger["Manual Dispatch Trigger"]
-        Report["Benchmark Report"]
-    end
-
-    subgraph "Code Entity Space"
-        Trigger --> Action[".github/workflows/benchmark-smoke.yml"]
-        Action --> Script["scripts/run_smoke_benchmark.py"]
-        Script --> Loader["load_manifest()"]
-        Script --> Reporter["write_reports()"]
-        Reporter --> JSON["reports/smoke/json/*.json"]
-        Reporter --> CSV["reports/smoke/csv/*.csv"]
-    end
-
-    subgraph "GitHub Artifacts"
-        JSON --> AJ["smoke-reports-json"]
-        CSV --> AC["smoke-reports-csv"]
-    end
-```
-**Sources:** [.github/workflows/benchmark-smoke.yml:1-83](https://github.com/rmems/combine-for-AI/blob/main/.github/workflows/benchmark-smoke.yml), [scripts/run_smoke_benchmark.py:1-50](https://github.com/rmems/combine-for-AI/blob/main/scripts/run_smoke_benchmark.py)
+* **Execution**: Runs `scripts/run_smoke_benchmark.py`, mapping the `OUTPUT_FORMATS` environment variable to the script's `--formats` argument.
+* **Artifact Upload**: Uses `actions/upload-artifact@v4` to persist results (JSON from `reports/smoke/json/*.json`, CSV from `reports/smoke/csv/*.csv`).
+* **Manifest Inspection**: If a `manifest_path` is provided, an inline Python snippet verifies the manifest loads via `combine_for_ai.manifest.load_manifest()` and prints the `model_name`.
 
 ---
 
-*Last updated: 2026-07-30*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: package tip `597d9c7` (main @ 0.1.0); Devin DeepWiki (`597d9c7c`, generated 2026-06-19T03:47:17.686283) — [DeepWiki page](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)*
-*Former repo/package name: `NFL-combine-for-AI` → current: `rmems/combine-for-AI`*
+*Last updated: 2026-09-16*
+*Updated by: KAI (wiki refresh; CI section rewritten for #31)*
+*Sources: package tip `c17c2e0` (main @ 0.1.0); `.github/workflows/*.yml`; Devin DeepWiki (`597d9c7c`, generated 2026-06-19T03:47:17.686283)*
+*Former names: repo `NFL-combine-for-AI` → `rmems/combine-for-AI`; package `nfl-combine-for-ai` → `combine-for-ai` (module `nfl_combine_for_ai` → `combine_for_ai`)*

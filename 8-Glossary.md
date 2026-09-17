@@ -15,13 +15,13 @@ The following files were used as context for generating this wiki page:
 - [benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py)
 - [benchmarks/telemetry.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/telemetry.py)
 - [docs/ARCHITECTURE.md](https://github.com/rmems/combine-for-AI/blob/main/docs/ARCHITECTURE.md)
-- [src/nfl_combine_for_ai/manifest.py](https://github.com/rmems/combine-for-AI/blob/main/src/nfl_combine_for_ai/manifest.py)
+- [src/combine_for_ai/manifest.py](https://github.com/rmems/combine-for-AI/blob/main/src/combine_for_ai/manifest.py)
 
 </details>
 
 
 
-This glossary provides definitions for codebase-specific terminology, architectural components, and domain concepts used throughout the `NFL-combine-for-AI` harness. It serves as a technical reference for onboarding engineers to map conceptual terms to their specific implementations in the code.
+This glossary provides definitions for codebase-specific terminology, architectural components, and domain concepts used throughout the `combine-for-AI` harness. It serves as a technical reference for onboarding engineers to map conceptual terms to their specific implementations in the code.
 
 ## Core Domain Concepts
 
@@ -31,11 +31,20 @@ The design principle that the benchmark engine should remain "neutral" by not ow
 ### Quantization Profile
 A specification of a quantization method (e.g., AWQ, GPTQ, GGUF) including its precision, expected speed, and VRAM footprint. Profiles are managed by a central registry [benchmarks/models.py:28-37](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/models.py).
 
-### SAAQ (Sparsity-Aware Adaptive Quantization)
-A research-oriented quantization domain focusing on neuromorphic metrics like routing entropy and spike density [docs/ARCHITECTURE.md:58-60](https://github.com/rmems/combine-for-AI/blob/main/docs/ARCHITECTURE.md). The codebase includes hooks for SAAQ-specific telemetry and manifest metadata [src/nfl_combine_for_ai/manifest.py:62-66](https://github.com/rmems/combine-for-AI/blob/main/src/nfl_combine_for_ai/manifest.py).
+### SAAQ (Spiking Adaptive Activity Quantization)
+A quantization research domain focusing on neuromorphic metrics like routing entropy and spike density [docs/ARCHITECTURE.md:58-60](https://github.com/rmems/combine-for-AI/blob/main/docs/ARCHITECTURE.md). The codebase includes hooks for SAAQ-specific telemetry and manifest metadata [src/combine_for_ai/manifest.py:62-66](https://github.com/rmems/combine-for-AI/blob/main/src/combine_for_ai/manifest.py). SAAQ is a **separate program** — it is not part of Spikenaut-SNN.
 
 ### Artifact Smoke Run
 A streamlined validation path that consumes a `magere-brug` model manifest to automatically select and verify the most appropriate model artifact (Source vs. Generated) [docs/ARCHITECTURE.md:89-92](https://github.com/rmems/combine-for-AI/blob/main/docs/ARCHITECTURE.md).
+
+### GOZ1
+Container format produced by `rmems/grok-ozempic` for quantized Grok-1 packs
+(little-endian ASCII `GOZ1` magic; supported container versions 1–3; v3 is
+current with per-tensor `scale`, `gif_threshold`, `threshold_abs`). Format
+source of truth: `grok-ozempic/docs/goz1-format.md`. combine-for-AI treats
+GOZ1 as a first-class evaluation path: `ArtifactFormat.GOZ1`, `Goz1Metadata`
+on generated artifacts, fail-closed header sniffing in artifact smoke, and
+`goz1_version` / `goz1_tensor_count` / `goz1_scale_source` report fields.
 
 ## Code Entity Space: Architecture and Data Flow
 
@@ -78,7 +87,7 @@ This diagram illustrates the logic used to select which artifact to test when a 
 
 ```mermaid
 graph LR
-    subgraph "Manifest Space (src/nfl_combine_for_ai/manifest.py)"
+    subgraph "Manifest Space (src/combine_for_ai/manifest.py)"
         [ModelManifest] --> [SourceArtifact]
         [ModelManifest] --> [GeneratedArtifacts]
     end
@@ -95,7 +104,7 @@ graph LR
         [Source_GGUF_HF] --> |"run_artifact_smoke()"| [MetricsSummary]
     end
 ```
-**Sources:** [benchmarks/artifact_smoke.py:62-119](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/artifact_smoke.py), [src/nfl_combine_for_ai/manifest.py:97-107](https://github.com/rmems/combine-for-AI/blob/main/src/nfl_combine_for_ai/manifest.py)
+**Sources:** [benchmarks/artifact_smoke.py:62-119](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/artifact_smoke.py), [src/combine_for_ai/manifest.py:97-107](https://github.com/rmems/combine-for-AI/blob/main/src/combine_for_ai/manifest.py)
 
 ## Technical Terms and Abbreviations
 
@@ -106,7 +115,7 @@ graph LR
 | **`TelemetrySnapshot`** | A container for system, GPU, and SAAQ metrics collected during a run. | [benchmarks/telemetry.py:55-64](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/telemetry.py) |
 | **`Corinth Canal`** | An upstream project providing SAAQ/routing telemetry artifacts. | [benchmarks/telemetry.py:230-250](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/telemetry.py) |
 | **`Myelin Accelerator`** | An upstream project providing hardware-specific benchmark artifacts. | [docs/ARCHITECTURE.md:65-68](https://github.com/rmems/combine-for-AI/blob/main/docs/ARCHITECTURE.md) |
-| **`dispatch_artifact`** | Function that determines the runtime tag (e.g., `generated_awq`) from a manifest. | [src/nfl_combine_for_ai/manifest.py:97-107](https://github.com/rmems/combine-for-AI/blob/main/src/nfl_combine_for_ai/manifest.py) |
+| **`dispatch_artifact`** | Function that determines the runtime tag (e.g., `generated_awq`) from a manifest. | [src/combine_for_ai/manifest.py:97-107](https://github.com/rmems/combine-for-AI/blob/main/src/combine_for_ai/manifest.py) |
 | **`scoped_seed`** | Deterministic seed generator combining a base seed with model/dataset names. | [benchmarks/models.py:214-218](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/models.py) |
 | **`MetricsAccumulator`** | Class that tracks logprobs, tokens, and correct answers during a benchmark. | [benchmarks/metrics.py:22-63](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/metrics.py) |
 
@@ -129,7 +138,7 @@ The collection follows a fallback chain for GPU and CUDA information:
 
 ---
 
-*Last updated: 2026-07-30*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: package tip `597d9c7` (main @ 0.1.0); Devin DeepWiki (`597d9c7c`, generated 2026-06-19T03:47:17.686283) — [DeepWiki page](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)*
-*Former repo/package name: `NFL-combine-for-AI` → current: `rmems/combine-for-AI`*
+*Sources: package tip `c17c2e0` (main @ 0.1.0); Devin DeepWiki (`597d9c7c`, generated 2026-06-19T03:47:17.686283) — [DeepWiki page](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)*
+*Former names: repo `NFL-combine-for-AI` → `rmems/combine-for-AI`; package `nfl-combine-for-ai` → `combine-for-ai` (module `nfl_combine_for_ai` → `combine_for_ai`)*
