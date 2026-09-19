@@ -1,5 +1,7 @@
 # combine-for-AI
 
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)
+
 Neutral benchmark harness for AI model quantization experiments: evaluation scripts, configs, metrics, and CSV/JSON/Markdown reports.
 
 > **Renames (2026-08):** repo `NFL-combine-for-AI` → **`rmems/combine-for-AI`**; PyPI package and console script `nfl-combine-for-ai` → **`combine-for-ai`**; Python module `nfl_combine_for_ai` → **`combine_for_ai`**.
