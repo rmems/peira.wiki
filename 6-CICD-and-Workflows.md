@@ -121,7 +121,7 @@ The workflow accepts three optional inputs:
 
 ---
 
-*Last updated: 2026-09-16*
-*Updated by: KAI (wiki refresh; CI section rewritten for #31)*
-*Sources: package tip `c17c2e0` (main @ 0.1.0); `.github/workflows/*.yml`; Devin DeepWiki (`597d9c7c`, generated 2026-06-19T03:47:17.686283)*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `3a48964` (main @ 0.1.0). Earlier page body mirrored from Devin DeepWiki (`597d9c7c`); statements re-checked against the code at `3a48964` where the code changed.*
 *Former names: repo `NFL-combine-for-AI` → `rmems/combine-for-AI`; package `nfl-combine-for-ai` → `combine-for-ai` (module `nfl_combine_for_ai` → `combine_for_ai`)*

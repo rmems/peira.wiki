@@ -66,7 +66,7 @@ graph TD
     RUN --> W_JSON
     RUN --> W_CSV
 ```
-**Sources:** [benchmarks/runner.py:130-199](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py), [benchmarks/runner.py:77-92](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py), [benchmarks/runner.py:95-106](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py)
+**Sources:** [benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py), [benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py), [benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py)
 
 ### Component Summaries
 
@@ -74,31 +74,39 @@ graph TD
 The `run_benchmarks()` function in `benchmarks/runner.py` is the primary entry point. It manages the `RunMetadata` (git commit, host info) and orchestrates the nested loops that evaluate every combination of requested quantization profiles and datasets. It ensures reproducibility by using `scoped_seed` for RNG determinism.
 For details, see [Runner and Orchestration](2.1-Runner-and-Orchestration).
 
-**Sources:** [benchmarks/runner.py:130-199](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py), [benchmarks/runner.py:36-48](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py)
+**Sources:** [benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py), [benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py)
 
 #### Models and Quantization Profiles
 Models are accessed through adapters built by the `build_model_adapter()` factory. The system supports various `QuantizationProfile` definitions (e.g., AWQ, GPTQ, GGUF) stored in a `QuantizationRegistry`. This allows the harness to simulate or interact with different precision levels consistently.
 For details, see [Models and Quantization Profiles](2.2-Models-and-Quantization-Profiles).
 
-**Sources:** [benchmarks/runner.py:16-22](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py), [benchmarks/runner.py:168-170](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py)
+**Sources:** [benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py), [benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py)
 
 #### Datasets
-The engine supports multiple data sources through `DatasetSpec` and `DatasetRegistry`. It can load local files via `JsonlDatasetLoader` or remote data via `HuggingFaceDatasetLoader`. Datasets are loaded into `LoadedDataset` containers before being passed to the execution loop.
+The engine supports multiple data sources through `DatasetSpec` and `DatasetRegistry`. It can load local files via `JsonlDatasetLoader`, remote data via `HuggingFaceDatasetLoader`, or one of six named families (LAMBADA, HellaSwag, WikiText-2, GSM8K, PIQA, ARC-Easy) via `MappedDatasetLoader`, with an offline-capable cache. Datasets are loaded into `LoadedDataset` containers before being passed to the execution loop.
 For details, see [Datasets](2.3-Datasets).
 
-**Sources:** [benchmarks/runner.py:14-14](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py), [benchmarks/runner.py:95-106](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py)
+**Sources:** [benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py), [benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py)
 
 #### Metrics Collection
 As the model makes predictions, the `MetricsAccumulator` captures raw data points. Once a dataset is exhausted, it generates a `MetricsSummary` containing calculated values such as accuracy, perplexity, throughput (tokens per second), and VRAM usage.
 For details, see [Metrics Collection](2.4-Metrics-Collection).
 
-**Sources:** [benchmarks/runner.py:175-186](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py), [benchmarks/runner.py:51-58](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py)
+**Sources:** [benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py), [benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py)
+
+#### Experiment Matrix
+`scripts/run_matrix.py` runs a models × quantization × datasets campaign with one of two engines (experiment matrix with comparison reports, or the resume journal).
+For details, see [Experiment Matrix](2.6-Experiment-Matrix).
+
+#### Dataset Cases and Scorers
+`DatasetCase` and the golden scorers in `benchmarks/cases.py` / `benchmarks/scorers.py` define the canonical scored-example contract.
+For details, see [Dataset Cases and Scorers](2.7-Dataset-Cases-and-Scorers).
 
 #### Reporting and Output Formats
 The final stage of the engine is the `write_reports()` pipeline. It flattens the `RunMetadata` and `DatasetResult` objects into a tabular format. The `benchmarks/reporting.py` module handles the actual file I/O, creating organized directory structures under `reports/`.
 For details, see [Reporting and Output Formats](2.5-Reporting-and-Output-Formats).
 
-**Sources:** [benchmarks/runner.py:202-230](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py), [benchmarks/cli.py:20-24](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)
+**Sources:** [benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py), [benchmarks/cli.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)
 
 ### Data Entity Mapping
 
@@ -106,17 +114,17 @@ The following table maps high-level system concepts to their specific implementa
 
 | Concept | Code Entity | File Path |
 | :--- | :--- | :--- |
-| **Run Context** | `RunMetadata` | [benchmarks/runner.py:36-48](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py) |
-| **Result Container** | `DatasetResult` | [benchmarks/runner.py:50-58](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py) |
-| **CLI Entrypoint** | `main()` | [benchmarks/cli.py:39-42](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py) |
-| **Hardware State** | `TelemetrySnapshot` | [benchmarks/runner.py:27-27](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py) |
-| **Metric Aggregator** | `MetricsAccumulator` | [benchmarks/runner.py:15-15](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py) |
+| **Run Context** | `RunMetadata` | [benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py) |
+| **Result Container** | `DatasetResult` | [benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py) |
+| **CLI Entrypoint** | `main()` | [benchmarks/cli.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py) |
+| **Hardware State** | `TelemetrySnapshot` | [benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py) |
+| **Metric Aggregator** | `MetricsAccumulator` | [benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py) |
 
-**Sources:** [benchmarks/runner.py:1-58](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py), [benchmarks/cli.py:1-42](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)
+**Sources:** [benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py), [benchmarks/cli.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)
 
 ---
 
-*Last updated: 2026-09-16*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: package tip `c17c2e0` (main @ 0.1.0); Devin DeepWiki (`597d9c7c`, generated 2026-06-19T03:47:17.686283) — [DeepWiki page](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `3a48964` (main @ 0.1.0). Earlier page body mirrored from Devin DeepWiki (`597d9c7c`); statements re-checked against the code at `3a48964` where the code changed.*
 *Former names: repo `NFL-combine-for-AI` → `rmems/combine-for-AI`; package `nfl-combine-for-ai` → `combine-for-ai` (module `nfl_combine_for_ai` → `combine_for_ai`)*

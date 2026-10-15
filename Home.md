@@ -1,3 +1,5 @@
+![combine-for-AI banner](images/banner.jpg)
+
 # combine-for-AI
 
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)
@@ -9,7 +11,7 @@ Neutral benchmark harness for AI model quantization experiments: evaluation scri
 | | |
 |--|--|
 | **Version** | 0.1.0 |
-| **Tip (main)** | `c17c2e0` |
+| **Tip (main)** | `3a48964` (2026-10-03, #43) |
 | **PyPI / package name** | `combine-for-ai` (was `nfl-combine-for-ai`) |
 | **Former GitHub name** | `NFL-combine-for-AI` |
 | **DeepWiki** | commit `597d9c7c` · 2026-06-19T03:47:17.686283 · [open](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main) |
@@ -21,7 +23,8 @@ Neutral benchmark harness for AI model quantization experiments: evaluation scri
 - **Maintained / mirrored by:** Grok Build: Grok 4.5 (high)
 - **DeepWiki source:** Devin DeepWiki for `rmems/combine-for-AI` @ `main` ([link](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main))
 - **DeepWiki generation commit:** `597d9c7c` (2026-06-19T03:47:17.686283)
-- **Package tip used for footers:** `597d9c7` @ 0.1.0
+- **Package tip used for footers:** `3a48964` @ 0.1.0
+- **Refreshed from the code by:** Wiki Keeper (Grok Bot), 2026-10-15. DeepWiki is used only as a cross-check; the code wins.
 
 ## Start Here
 
@@ -32,6 +35,9 @@ Neutral benchmark harness for AI model quantization experiments: evaluation scri
 | [Getting Started](1.1-Getting-Started) | DeepWiki §1.1 |
 | [System Architecture](1.2-System-Architecture) | DeepWiki §1.2 |
 | [Benchmark Engine](2-Benchmark-Engine) | DeepWiki §2 |
+| [Datasets](2.3-Datasets) | Named loaders, offline cache, provenance |
+| [Experiment Matrix](2.6-Experiment-Matrix) | `run_matrix.py`: experiment matrix and resume journal (new) |
+| [Dataset Cases and Scorers](2.7-Dataset-Cases-and-Scorers) | `DatasetCase`, golden scorers (new) |
 | [Model Manifests](3-Model-Manifests) | DeepWiki §3 |
 | [Scripts and CLI Entrypoints](5-Scripts-and-CLI-Entrypoints) | DeepWiki §5 |
 | [Glossary](8-Glossary) | DeepWiki §8 |
@@ -42,6 +48,7 @@ Neutral benchmark harness for AI model quantization experiments: evaluation scri
 uv sync
 python scripts/benchmark.py --config configs/benchmark.sample.json
 # or, once installed: combine-for-ai --config configs/benchmark.sample.json
+python scripts/run_matrix.py --config configs/matrix/corinth_canal.sample.json
 ```
 
 Full guide: [Getting Started](1.1-Getting-Started).
@@ -60,6 +67,8 @@ Full guide: [Getting Started](1.1-Getting-Started).
 - [Datasets](2.3-Datasets)
 - [Metrics Collection](2.4-Metrics-Collection)
 - [Reporting and Output Formats](2.5-Reporting-and-Output-Formats)
+- [Experiment Matrix](2.6-Experiment-Matrix)
+- [Dataset Cases and Scorers](2.7-Dataset-Cases-and-Scorers)
 
 ### [Model Manifests](3-Model-Manifests)
 
@@ -87,14 +96,14 @@ Full guide: [Getting Started](1.1-Getting-Started).
 
 ## Sources
 
-- Package: https://github.com/rmems/combine-for-AI @ `c17c2e0`
+- Package: https://github.com/rmems/combine-for-AI @ `3a48964`
 - Devin DeepWiki: [rmems/combine-for-AI](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main) (commit `597d9c7c`)
 - Agent: Grok Build: Grok 4.5 (high)
 - Conventions: `llm-wiki-skill` + project `SCHEMA.md`
 
 ---
 
-*Last updated: 2026-09-16*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*DeepWiki: Devin · commit `597d9c7c`*
-*Package tip: `c17c2e0` (main @ 0.1.0)*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Earlier mirror: Grok Build: Grok 4.5 (high), from Devin DeepWiki `597d9c7c`*
+*Package tip: `3a48964` (main @ 0.1.0)*

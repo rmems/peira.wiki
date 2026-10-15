@@ -26,10 +26,10 @@ The primary goal of `combine-for-AI` is to provide a "neutral ground" for benchm
 
 ### Key Design Principles
 
-*   **Neutral Harness**: The system owns the evaluation scripts, benchmark configurations, and metric collection, but does not own the quantization kernels themselves [README.md:5-13](https://github.com/rmems/combine-for-AI/blob/main/README.md).
+*   **Neutral Harness**: The system owns the evaluation scripts, benchmark configurations, and metric collection, but does not own the quantization kernels themselves [README.md](https://github.com/rmems/combine-for-AI/blob/main/README.md).
 *   **Separation of Concerns**: By distinguishing between the harness and the model-specific logic, the codebase remains backend-agnostic.
-*   **Manifest-Driven Execution**: Integration with `magere-brug` allows the harness to ingest `ModelManifest` objects to determine which artifacts to benchmark and how to route them [docs/ARCHITECTURE.md:5-31](https://github.com/rmems/combine-for-AI/blob/main/docs/ARCHITECTURE.md).
-*   **Hardware Telemetry**: Deep integration with hardware monitoring (via `pynvml`) ensures that performance data is enriched with system-level metrics like VRAM usage, power consumption, and temperature [docs/ARCHITECTURE.md:52-62](https://github.com/rmems/combine-for-AI/blob/main/docs/ARCHITECTURE.md).
+*   **Manifest-Driven Execution**: Integration with `magere-brug` allows the harness to ingest `ModelManifest` objects to determine which artifacts to benchmark and how to route them [docs/ARCHITECTURE.md](https://github.com/rmems/combine-for-AI/blob/main/docs/ARCHITECTURE.md).
+*   **Hardware Telemetry**: Deep integration with hardware monitoring (via `pynvml`) ensures that performance data is enriched with system-level metrics like VRAM usage, power consumption, and temperature [docs/ARCHITECTURE.md](https://github.com/rmems/combine-for-AI/blob/main/docs/ARCHITECTURE.md).
 
 ### High-Level System Flow
 
@@ -46,14 +46,12 @@ graph TD
 
     subgraph "Code Entity Space"
         A --> C["manifest.py:load_manifest()"]
-        C --> D["manifest.py:dispatch_artifact()"]
+        C --> D["artifact_smoke.py:run_artifact_smoke()"]
         B --> E["runner.py:run_benchmarks()"]
-        
-        D -- "Routing Tag" --> E
         E --> F["telemetry.py:collect_telemetry_snapshot()"]
         E --> G["metrics.py:MetricsAccumulator"]
         
-        F --> H["reporting.py:write_reports()"]
+        F --> H["runner.py:write_reports()"]
         G --> H
     end
 
@@ -62,7 +60,7 @@ graph TD
         H --> J["reports/csv/*.csv"]
     end
 ```
-Sources: [docs/ARCHITECTURE.md:5-31](https://github.com/rmems/combine-for-AI/blob/main/docs/ARCHITECTURE.md), [docs/ARCHITECTURE.md:52-62](https://github.com/rmems/combine-for-AI/blob/main/docs/ARCHITECTURE.md), [README.md:5-13](https://github.com/rmems/combine-for-AI/blob/main/README.md)
+Sources: [docs/ARCHITECTURE.md](https://github.com/rmems/combine-for-AI/blob/main/docs/ARCHITECTURE.md), [docs/ARCHITECTURE.md](https://github.com/rmems/combine-for-AI/blob/main/docs/ARCHITECTURE.md), [README.md](https://github.com/rmems/combine-for-AI/blob/main/README.md)
 
 ## Project Structure and Layout
 
@@ -70,10 +68,10 @@ The codebase is organized into functional packages that separate the core librar
 
 | Directory | Purpose | Key Entities |
 | :--- | :--- | :--- |
-| `src/combine_for_ai/` | Core library logic | `manifest.py`, `goz_import.py` |
-| `benchmarks/` | Benchmarking engine | `runner.py`, `telemetry.py`, `metrics.py`, `jsonio.py` |
-| `scripts/` | CLI entrypoints | `benchmark.py`, `run_artifact_smoke.py`, `import_goz_experiment.py` |
-| `configs/` | JSON/YAML manifests and configs | `benchmark.sample.json`, `manifests/*.json`, `manifests/*.yaml` |
+| `src/combine_for_ai/` | Core library logic | `manifest.py`, `goz_import.py`, `matrix.py`, `matrix_runner.py`, `compare.py`, `jsonio.py`, `environment.py` |
+| `benchmarks/` | Benchmarking engine | `runner.py`, `telemetry.py`, `metrics.py`, `datasets.py` + `dataset_*.py`, per-family loader packages, `cases.py`, `scorers.py`, `journal.py`, `matrix*.py`, `corinth_canal*.py` |
+| `scripts/` | CLI entrypoints | `benchmark.py`, `run_matrix.py`, `compare_runs.py`, `run_artifact_smoke.py`, `import_goz_experiment.py` |
+| `configs/` | JSON/YAML/TOML manifests and configs | `benchmark.sample.json`, `matrix.sample.json`, `matrix/corinth_canal.sample.{json,toml}`, `datasets/*.sample.jsonl`, `manifests/*` |
 | `reports/` | Output directory | `json/`, `csv/`, `telemetry/` |
 
 **Figure 2: Component Relationship Map**
@@ -100,13 +98,13 @@ graph LR
     end
 
     MB --> MF
-    MF --> TR
+    MF --> AS["artifact_smoke.py"]
     CC --> TM
     MA --> TM
     TR --> TM
     TR --> MT
 ```
-Sources: [docs/ARCHITECTURE.md:1-88](https://github.com/rmems/combine-for-AI/blob/main/docs/ARCHITECTURE.md), [README.md:5-9](https://github.com/rmems/combine-for-AI/blob/main/README.md)
+Sources: [docs/ARCHITECTURE.md](https://github.com/rmems/combine-for-AI/blob/main/docs/ARCHITECTURE.md), [README.md](https://github.com/rmems/combine-for-AI/blob/main/README.md)
 
 ## Navigation
 
@@ -124,13 +122,15 @@ For details, see [System Architecture](1.2-System-Architecture).
 *   **Benchmark Engine**: Detailed documentation on `runner.py`, `models.py`, and the `MetricsAccumulator`.
 *   **Model Manifests**: Reference for the Pydantic schemas in `manifest.py` and the dispatch logic.
 *   **Hardware Telemetry**: Deep dive into `telemetry.py` and the integration with `pynvml` and upstream artifacts.
+*   **Datasets, cases and scorers**: [Datasets](2.3-Datasets), [Dataset Cases and Scorers](2.7-Dataset-Cases-and-Scorers).
+*   **Experiment Matrix**: [Experiment Matrix](2.6-Experiment-Matrix) — `scripts/run_matrix.py` (two engines) and `scripts/compare_runs.py`.
 *   **CI/CD**: Documentation on GitHub Actions workflows for manifest ingestion and smoke testing.
 *   **grok-ozempic Import**: `scripts/import_goz_experiment.py` + `src/combine_for_ai/goz_import.py` import upstream experiment JSON into combine rows — see [Scripts and CLI Entrypoints](5-Scripts-and-CLI-Entrypoints).
 *   **Technical Debt Register**: [`docs/TECH_DEBT.md`](https://github.com/rmems/combine-for-AI/blob/main/docs/TECH_DEBT.md) is a ranked, evidence-first inventory of confirmed defects and follow-ups (statuses: open / in review / done). Every entry was reproduced, not inferred.
 
 ---
 
-*Last updated: 2026-09-16*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: package tip `c17c2e0` (main @ 0.1.0); Devin DeepWiki (`597d9c7c`, generated 2026-06-19T03:47:17.686283) — [DeepWiki page](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `3a48964` (main @ 0.1.0). Earlier page body mirrored from Devin DeepWiki (`597d9c7c`); statements re-checked against the code at `3a48964` where the code changed.*
 *Former names: repo `NFL-combine-for-AI` → `rmems/combine-for-AI`; package `nfl-combine-for-ai` → `combine-for-ai` (module `nfl_combine_for_ai` → `combine_for_ai`)*

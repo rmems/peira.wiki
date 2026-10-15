@@ -32,6 +32,8 @@ The repository provides several scripts categorized by their use case:
 | `scripts/run_smoke_benchmark.py` | End-to-end system test with ephemeral data. | `benchmarks/runner.py` |
 | `scripts/run_smoke_benchmark.sh` | Shell wrapper for artifact validation using `uv`. | `scripts/run_artifact_smoke.py` |
 | `scripts/import_goz_experiment.py` | Import grok-ozempic experiment JSON into combine report rows. | `src/combine_for_ai/goz_import.py` |
+| `scripts/run_matrix.py` | Models × quantization × datasets campaign (experiment matrix or resume journal). | `src/combine_for_ai/matrix_runner.py`, `benchmarks/matrix_runner.py` |
+| `scripts/compare_runs.py` | Baseline-vs-treatment comparison of hybrid quant arms. | `src/combine_for_ai/compare.py` |
 
 ### Data Flow: CLI to Runner
 
@@ -54,7 +56,7 @@ graph TD
     style A stroke-width:2px
     style D stroke-width:2px
 ```
-Sources: `[scripts/benchmark.py:1-11](https://github.com/rmems/combine-for-AI/blob/main/scripts/benchmark.py)`, `[benchmarks/cli.py:9-46](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`, `[benchmarks/runner.py:1-11](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py)`
+Sources: `[scripts/benchmark.py:1-11](https://github.com/rmems/combine-for-AI/blob/main/scripts/benchmark.py)`, `[benchmarks/cli.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`, `[benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py)`
 
 ---
 
@@ -64,14 +66,15 @@ The primary script for executing a comprehensive benchmark suite is `scripts/ben
 
 ### Implementation Details
 The `benchmarks/cli.py` module defines the `parse_args` function which handles the following parameters:
-*   `--config`: Required path to a JSON configuration file defining models, datasets, and quantization profiles `[benchmarks/cli.py:13-18](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`.
-*   `--output-dir`: Destination for generated reports, defaulting to `reports` `[benchmarks/cli.py:19-24](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`.
-*   `--formats`: Comma-separated string (e.g., "json,csv") defining output serialization `[benchmarks/cli.py:25-29](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`.
-*   `--seed`: Optional integer to override the random number generator seed for reproducibility `[benchmarks/cli.py:30-35](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`.
+*   `--config`: Required path to a JSON configuration file defining models, datasets, and quantization profiles `[benchmarks/cli.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`.
+*   `--output-dir`: Destination for generated reports, defaulting to `reports` `[benchmarks/cli.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`.
+*   `--formats`: Comma-separated string (e.g., "json,csv") defining output serialization `[benchmarks/cli.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`.
+*   `--seed`: Optional integer to override the random number generator seed for reproducibility `[benchmarks/cli.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`.
+*   `--corinth-canal-dir`: Optional corinth-canal SAAQ run directory (`latent_telemetry.csv`, `summary.json`, `run_manifest.json`); overrides `telemetry.corinth_canal_dir` / `telemetry.corinth_canal_path` in the config. Missing files are skipped.
 
-The `main()` function invokes `run_benchmarks()` from the runner module, passing the parsed configuration and output preferences `[benchmarks/cli.py:39-42](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`.
+The `main()` function invokes `run_benchmarks()` from the runner module, passing the parsed configuration, output preferences, and `corinth_canal_dir` `[benchmarks/cli.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`.
 
-Sources: `[scripts/benchmark.py:1-11](https://github.com/rmems/combine-for-AI/blob/main/scripts/benchmark.py)`, `[benchmarks/cli.py:1-46](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`
+Sources: `[scripts/benchmark.py:1-11](https://github.com/rmems/combine-for-AI/blob/main/scripts/benchmark.py)`, `[benchmarks/cli.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`
 
 ---
 
@@ -168,9 +171,60 @@ python scripts/import_goz_experiment.py \
 
 Sources: `[scripts/import_goz_experiment.py](https://github.com/rmems/combine-for-AI/blob/main/scripts/import_goz_experiment.py)`, `[src/combine_for_ai/goz_import.py](https://github.com/rmems/combine-for-AI/blob/main/src/combine_for_ai/goz_import.py)`
 
+
 ---
 
-*Last updated: 2026-09-16*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: package tip `c17c2e0` (main @ 0.1.0); Devin DeepWiki (`597d9c7c`, generated 2026-06-19T03:47:17.686283) — [DeepWiki page](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)*
+## Experiment Matrix (`run_matrix.py`)
+
+One CLI for both matrix engines; the config shape picks the engine (`.toml`, or JSON with `matrix_version` / `baseline_quantization` → experiment matrix; other JSON → resume journal). Details: [Experiment Matrix](2.6-Experiment-Matrix).
+
+```bash
+python scripts/run_matrix.py --config configs/matrix/corinth_canal.sample.json
+python scripts/run_matrix.py --config configs/matrix/corinth_canal.sample.json \
+  --families olmoe,zaya --quant-methods fp16,saaq --output-dir reports
+python scripts/run_matrix.py --config configs/matrix.sample.json --retry-failed
+```
+
+| Argument | Default | Applies to | Description |
+|:---|:---|:---|:---|
+| `--config` / `-c` | (Required) | both | Matrix config (`.json` or `.toml`) |
+| `--output-dir` / `-o` | `reports` | both | Report root |
+| `--formats` | `json,csv,markdown` | experiment | Output formats |
+| `--models`, `--families`, `--quant-methods`, `--datasets` | none | experiment | Comma-separated filters |
+| `--seed` | matrix seed | experiment | Seed override |
+| `--fresh` | off | experiment | Ignore `matrix-progress.json` and rerun every selected cell |
+| `--fail-fast` | off | experiment | Stop after the first failed cell |
+| `--run-id` | timestamped | experiment | Matrix run id |
+| `--retry-failed` | off | journal | Requeue failed cells with attempts left |
+| `--max-attempts` | from config (≥ 2 when retrying) | journal | Attempts per cell |
+
+Exit code is 1 when any cell failed; the experiment-matrix path also returns 1 on an invalid matrix config or I/O error.
+
+---
+
+## Run Comparison (`compare_runs.py`)
+
+Builds a baseline-vs-treatment matrix from goz-import report JSON or raw grok-ozempic experiment files, paired by `block_index` (issue #15, `src/combine_for_ai/compare.py`).
+
+```bash
+python scripts/compare_runs.py \
+  --input tests/fixtures/goz_multiblock_metrics.sample.json \
+  --baseline-arm fp16_control --treatment-arm expert_only --output-dir reports
+```
+
+| Argument | Default | Description |
+|:---|:---|:---|
+| `--input` / `-i` | (Required, repeatable) | goz-import report or experiment JSON |
+| `--output-dir` / `-o` | `reports` | Report root |
+| `--baseline-arm` | `fp16_control` | Baseline arm |
+| `--treatment-arm` | `expert_only` | Treatment arm |
+| `--arms` | baseline + treatment | Optional arm filter |
+| `--formats` | `json,csv,markdown` | Outputs: `json/<run_id>.compare.json`, `csv/<run_id>.compare-by-block.csv` (or `-rows.csv` when there are no block pairs), `markdown/<run_id>.compare.md` |
+| `--run-id` | timestamped | Validated run id |
+
+---
+
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `3a48964` (main @ 0.1.0). Earlier page body mirrored from Devin DeepWiki (`597d9c7c`); statements re-checked against the code at `3a48964` where the code changed.*
 *Former names: repo `NFL-combine-for-AI` → `rmems/combine-for-AI`; package `nfl-combine-for-ai` → `combine-for-ai` (module `nfl_combine_for_ai` → `combine_for_ai`)*

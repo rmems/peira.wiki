@@ -12,6 +12,8 @@
   - [Datasets](2.3-Datasets)
   - [Metrics Collection](2.4-Metrics-Collection)
   - [Reporting and Output Formats](2.5-Reporting-and-Output-Formats)
+  - [Experiment Matrix](2.6-Experiment-Matrix)
+  - [Dataset Cases and Scorers](2.7-Dataset-Cases-and-Scorers)
 - [Model Manifests](3-Model-Manifests)
   - [Manifest Schema and Validation](3.1-Manifest-Schema-and-Validation)
   - [Artifact Smoke Validation](3.2-Artifact-Smoke-Validation)
@@ -26,7 +28,6 @@
 - [Glossary](8-Glossary)
 
 ---
-*Grok Build: Grok 4.5 (high)*
-*Devin DeepWiki `597d9c7c`*
-*tip `597d9c7`*
+*Wiki Keeper (Grok Bot), 2026-10-15*
+*tip `3a48964`*
 *was `NFL-combine-for-AI` / pkg `nfl-combine-for-ai`*
