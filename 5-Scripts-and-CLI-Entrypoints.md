@@ -34,6 +34,7 @@ The repository provides several scripts categorized by their use case:
 | `scripts/import_goz_experiment.py` | Import grok-ozempic experiment JSON into combine report rows. | `src/combine_for_ai/goz_import.py` |
 | `scripts/run_matrix.py` | Models × quantization × datasets campaign (experiment matrix or resume journal). | `src/combine_for_ai/matrix_runner.py`, `benchmarks/matrix_runner.py` |
 | `scripts/compare_runs.py` | Baseline-vs-treatment comparison of hybrid quant arms. | `src/combine_for_ai/compare.py` |
+| `scripts/plot_reports.py` | Headless plots and summaries from archived evidence JSON; never runs a benchmark (#54). See [Headless Archived Reports](2.9-Headless-Archived-Reports). | `src/combine_for_ai/plot_reports.py` |
 
 ### Data Flow: CLI to Runner
 

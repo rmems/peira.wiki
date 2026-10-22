@@ -70,6 +70,7 @@ Full guide: [Getting Started](1.1-Getting-Started).
 - [Experiment Matrix](2.6-Experiment-Matrix)
 - [Dataset Cases and Scorers](2.7-Dataset-Cases-and-Scorers)
 - [Evidence Envelope](2.8-Evidence-Envelope)
+- [Headless Archived Reports](2.9-Headless-Archived-Reports) — `scripts/plot_reports.py` renders archived evidence into plots and JSON/CSV/Markdown summaries without running a benchmark (#54, `57b8395`)
 
 ### [Model Manifests](3-Model-Manifests)
 

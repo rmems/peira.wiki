@@ -128,6 +128,7 @@ For details, see [Telemetry and Artifact Smoke Tests](7.2-Telemetry-and-Artifact
 | `test_environment_fingerprint.py`, `test_matrix_fingerprint.py` | `src/combine_for_ai/environment.py`, `matrix_fingerprint.py` | Deterministic sanitized fingerprints, pooling warnings |
 | `test_compare.py` | `src/combine_for_ai/compare.py` | Arm pairing by block, run-id validation, report writers |
 | `test_corinth_canal.py` | `benchmarks/corinth_canal*.py`, `benchmarks/telemetry.py` | SAAQ run-directory parsing, overlay onto metrics/reports |
+| `test_plot_reports.py` | `src/combine_for_ai/plot_reports.py`, `report_evidence.py`, `report_models.py`, `legacy_*.py` | Headless reports: malformed/partial/incompatible archives, cohort isolation, duplicate rejection, GOZ1 legacy import, deterministic PNGs (#54); plotting cases skip unless `matplotlib` is installed (the `plots` extra) |
 | `test_runner_metadata.py` | `benchmarks/runner.py` | Git provenance fallback to `unknown`, unique run ids |
 
 Sources: [tests/test_manifest.py:10-20](https://github.com/rmems/combine-for-AI/blob/main/tests/test_manifest.py), [tests/test_smoke.py:10-15](https://github.com/rmems/combine-for-AI/blob/main/tests/test_smoke.py), [tests/test_telemetry.py](https://github.com/rmems/combine-for-AI/blob/main/tests/test_telemetry.py), [tests/test_artifact_smoke.py:7-8](https://github.com/rmems/combine-for-AI/blob/main/tests/test_artifact_smoke.py)

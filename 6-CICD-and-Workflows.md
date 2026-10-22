@@ -35,7 +35,7 @@ The project uses `uv` for dependency management and environment synchronization 
 
 | Workflow | Trigger | Primary Purpose |
 | :--- | :--- | :--- |
-| `ci.yml` | Push to `main` / PR to `main` | Core testing **and linting** (ruff gates the job). |
+| `ci.yml` | Push to `main` / PR to `main` | Core testing **and linting** (ruff gates the job), in `core` and `plots` environments. |
 | `manifest-ingestion.yml` | Push to `main` / PR to `main` | Pydantic schema validation for model manifests. |
 | `mini-eval-smoke.yml` | Push to `main` / PR to `main` | End-to-end pipeline validation (CPU-only). |
 | `benchmark-smoke.yml` | Manual dispatch | Hardware benchmarks with artifact persistence. |
@@ -44,9 +44,9 @@ The project uses `uv` for dependency management and environment synchronization 
 
 ## Core Testing and Linting (ci.yml)
 
-The `test-and-lint` job is the primary gatekeeper for code quality:
+The `test-and-lint` job is the primary gatekeeper for code quality. Since [#54](https://github.com/rmems/combine-for-AI/pull/54) (`57b8395`) it runs as a matrix, `Tests and lint (core)` and `Tests and lint (plots)`, so the optional Matplotlib rendering path is tested too:
 
-1. **Environment Setup**: Installs `uv` 0.6.x and syncs with `uv sync --frozen` (Python from `.python-version`).
+1. **Environment Setup**: Installs `uv` 0.6.x and syncs with `uv sync --frozen` (core) or `uv sync --frozen --extra plots` (plots), Python from `.python-version`.
 2. **Ruff lint**: `uv run ruff check .` — the rule set is pinned explicitly in `pyproject.toml` (`E4/E7/E9/F/W/B/C4/PIE`; import sorting `I` deliberately excluded for a later mechanical pass), so a ruff upgrade cannot silently widen or narrow the gate.
 3. **Unit Tests**: `uv run pytest -q` across the entire suite.
 4. **CLI Verification**: `scripts/run_smoke_benchmark.py --help` to ensure the primary entry point is not broken by dependency changes.

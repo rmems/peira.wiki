@@ -15,6 +15,7 @@
   - [Experiment Matrix](2.6-Experiment-Matrix)
   - [Dataset Cases and Scorers](2.7-Dataset-Cases-and-Scorers)
   - [Evidence Envelope](2.8-Evidence-Envelope)
+  - [Headless Archived Reports](2.9-Headless-Archived-Reports)
 - [Model Manifests](3-Model-Manifests)
   - [Manifest Schema and Validation](3.1-Manifest-Schema-and-Validation)
   - [Artifact Smoke Validation](3.2-Artifact-Smoke-Validation)
