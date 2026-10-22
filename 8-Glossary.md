@@ -56,28 +56,28 @@ This diagram shows how a benchmark run moves from configuration to final report 
 ```mermaid
 graph TD
     subgraph "Configuration Space"
-        [ConfigJSON] --> |"load_config()"| [Runner]
+        ConfigJSON --> |"load_config()"| Runner
     end
 
     subgraph "Execution Space (benchmarks/runner.py)"
-        [Runner] --> |"build_metadata()"| [RunMetadata]
-        [Runner] --> |"build_model_adapter()"| [ModelAdapter]
-        [Runner] --> |"load_datasets()"| [LoadedDataset]
+        Runner --> |"build_metadata()"| RunMetadata
+        Runner --> |"build_model_adapter()"| ModelAdapter
+        Runner --> |"load_datasets()"| LoadedDataset
         
-        [ModelAdapter] -.-> [MockModelAdapter]
-        [ModelAdapter] -.-> [FutureBackends]
+        ModelAdapter -.-> MockModelAdapter
+        ModelAdapter -.-> FutureBackends
     end
 
     subgraph "Processing Loop"
-        [LoadedDataset] --> |"Iterate Records"| [RecordLoop]
-        [RecordLoop] --> |"adapter.predict()"| [Prediction]
-        [Prediction] --> |"accumulator.add()"| [MetricsAccumulator]
+        LoadedDataset --> |"Iterate Records"| RecordLoop
+        RecordLoop --> |"adapter.predict()"| Prediction
+        Prediction --> |"accumulator.add()"| MetricsAccumulator
     end
 
     subgraph "Persistence (benchmarks/reporting.py)"
-        [MetricsAccumulator] --> |"summary()"| [MetricsSummary]
-        [MetricsSummary] --> |"write_reports()"| [JSON_CSV_Reports]
-        [RunMetadata] --> |"write_telemetry_json()"| [Telemetry_JSON]
+        MetricsAccumulator --> |"summary()"| MetricsSummary
+        MetricsSummary --> |"write_reports()"| JSON_CSV_Reports
+        RunMetadata --> |"write_telemetry_json()"| Telemetry_JSON
     end
 ```
 **Sources:** [benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py), [benchmarks/models.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/models.py), [benchmarks/metrics.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/metrics.py)
@@ -88,20 +88,20 @@ This diagram illustrates the logic used to select which artifact to test when a 
 ```mermaid
 graph LR
     subgraph "Manifest Space (src/combine_for_ai/manifest.py)"
-        [ModelManifest] --> [SourceArtifact]
-        [ModelManifest] --> [GeneratedArtifacts]
+        ModelManifest --> SourceArtifact
+        ModelManifest --> GeneratedArtifacts
     end
 
     subgraph "Selection Logic (benchmarks/artifact_smoke.py)"
-        [ModelManifest] --> |"select_artifact_for_smoke()"| [ArtifactSelection]
-        [ArtifactSelection] --> |"SUCCESS/PARTIAL"| [Generated_AWQ_GPTQ]
-        [ArtifactSelection] --> |"Fallback"| [Source_GGUF_HF]
-        [ArtifactSelection] --> |"Missing/Invalid"| [FailureReport]
+        ModelManifest --> |"select_artifact_for_smoke()"| ArtifactSelection
+        ArtifactSelection --> |"SUCCESS/PARTIAL"| Generated_AWQ_GPTQ
+        ArtifactSelection --> |"Fallback"| Source_GGUF_HF
+        ArtifactSelection --> |"Missing/Invalid"| FailureReport
     end
 
     subgraph "Execution"
-        [Generated_AWQ_GPTQ] --> |"run_artifact_smoke()"| [MetricsSummary]
-        [Source_GGUF_HF] --> |"run_artifact_smoke()"| [MetricsSummary]
+        Generated_AWQ_GPTQ --> |"run_artifact_smoke()"| MetricsSummary
+        Source_GGUF_HF --> |"run_artifact_smoke()"| MetricsSummary
     end
 ```
 **Sources:** [benchmarks/artifact_smoke.py:62-119](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/artifact_smoke.py), [src/combine_for_ai/manifest.py:97-107](https://github.com/rmems/combine-for-AI/blob/main/src/combine_for_ai/manifest.py)

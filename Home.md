@@ -69,6 +69,7 @@ Full guide: [Getting Started](1.1-Getting-Started).
 - [Reporting and Output Formats](2.5-Reporting-and-Output-Formats)
 - [Experiment Matrix](2.6-Experiment-Matrix)
 - [Dataset Cases and Scorers](2.7-Dataset-Cases-and-Scorers)
+- [Evidence Envelope](2.8-Evidence-Envelope)
 
 ### [Model Manifests](3-Model-Manifests)
 
