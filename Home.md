@@ -6,13 +6,14 @@
 
 Neutral benchmark harness for AI model quantization experiments: evaluation scripts, configs, metrics, and CSV/JSON/Markdown reports.
 
-> **Renames (2026-08):** repo `NFL-combine-for-AI` → **`rmems/combine-for-AI`**; PyPI package and console script `nfl-combine-for-ai` → **`combine-for-ai`**; Python module `nfl_combine_for_ai` → **`combine_for_ai`**.
+> **Renames (2026-08):** repo `NFL-combine-for-AI` → **`rmems/combine-for-AI`**; distribution name and console script `nfl-combine-for-ai` → **`combine-for-ai`**; Python module `nfl_combine_for_ai` → **`combine_for_ai`**.
 
 | | |
 |--|--|
 | **Version** | 0.1.0 |
-| **Tip (main)** | `3a48964` (2026-10-03, #43) |
-| **PyPI / package name** | `combine-for-ai` (was `nfl-combine-for-ai`) |
+| **Tip (main)** | `322f30a` (2026-10-23, #61) |
+| **Distribution name** | `combine-for-ai` (was `nfl-combine-for-ai`); not published on PyPI, install from a clone |
+| **License** | Apache-2.0 (`LICENSE`; `license` / `license-files` in `pyproject.toml`, #61) |
 | **Former GitHub name** | `NFL-combine-for-AI` |
 | **DeepWiki** | commit `597d9c7c` · 2026-06-19T03:47:17.686283 · [open](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main) |
 | **Repo** | https://github.com/rmems/combine-for-AI |
@@ -44,11 +45,13 @@ Neutral benchmark harness for AI model quantization experiments: evaluation scri
 
 ## Quick start
 
+Python 3.14+ is required. From a clone:
+
 ```bash
-uv sync
-python scripts/benchmark.py --config configs/benchmark.sample.json
-# or, once installed: combine-for-ai --config configs/benchmark.sample.json
-python scripts/run_matrix.py --config configs/matrix/corinth_canal.sample.json
+uv sync --frozen
+uv run python scripts/benchmark.py --config configs/benchmark.sample.json
+# or, once installed: uv run combine-for-ai --config configs/benchmark.sample.json
+uv run python scripts/run_matrix.py --config configs/matrix/corinth_canal.sample.json
 ```
 
 Full guide: [Getting Started](1.1-Getting-Started).

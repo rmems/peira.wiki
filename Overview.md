@@ -2,7 +2,7 @@
 
 Neutral benchmark harness for AI model quantization experiments (**combine-for-AI**).
 
-> **Renames:** repo `NFL-combine-for-AI` → **`rmems/combine-for-AI`**; PyPI package and console script `nfl-combine-for-ai` → **`combine-for-ai`**; Python module `nfl_combine_for_ai` → **`combine_for_ai`** (#27).
+> **Renames:** repo `NFL-combine-for-AI` → **`rmems/combine-for-AI`**; distribution name and console script `nfl-combine-for-ai` → **`combine-for-ai`**; Python module `nfl_combine_for_ai` → **`combine_for_ai`** (#27).
 
 ## Hub map
 
