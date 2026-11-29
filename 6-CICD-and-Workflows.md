@@ -1,5 +1,4 @@
 <!-- DeepWiki source=rmems/combine-for-AI branch=main locale=en commit=597d9c7c generated_at=2026-06-19T03:47:17.686283 -->
-<!-- Mirrored into GitHub wiki by Grok Build: Grok 4.5 (high); Devin DeepWiki https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main -->
 
 # CI/CD and Workflows
 
@@ -8,16 +7,14 @@
 
 The following files were used as context for generating this wiki page:
 
-- [.github/workflows/benchmark-smoke.yml](https://github.com/rmems/combine-for-AI/blob/main/github/workflows/benchmark-smoke.yml)
-- [.github/workflows/ci.yml](https://github.com/rmems/combine-for-AI/blob/main/github/workflows/ci.yml)
-- [.github/workflows/manifest-ingestion.yml](https://github.com/rmems/combine-for-AI/blob/main/github/workflows/manifest-ingestion.yml)
-- [.github/workflows/mini-eval-smoke.yml](https://github.com/rmems/combine-for-AI/blob/main/github/workflows/mini-eval-smoke.yml)
+- [.github/workflows/benchmark-smoke.yml](https://github.com/rmems/peira/blob/main/github/workflows/benchmark-smoke.yml)
+- [.github/workflows/ci.yml](https://github.com/rmems/peira/blob/main/github/workflows/ci.yml)
+- [.github/workflows/manifest-ingestion.yml](https://github.com/rmems/peira/blob/main/github/workflows/manifest-ingestion.yml)
+- [.github/workflows/mini-eval-smoke.yml](https://github.com/rmems/peira/blob/main/github/workflows/mini-eval-smoke.yml)
 
 </details>
 
-
-
-This page documents the automated pipelines and GitHub Actions workflows that ensure code quality, manifest integrity, and benchmark reliability for combine-for-AI. The system uses four workflows covering standard unit testing, manifest ingestion, and hardware-specific benchmark dispatching.
+This page documents the automated pipelines and GitHub Actions workflows that ensure code quality, manifest integrity, and benchmark reliability for peira. The system uses four workflows covering standard unit testing, manifest ingestion, and hardware-specific benchmark dispatching.
 
 > **2026-09 refresh (#31):** all four workflows now declare least-privilege
 > `permissions: contents: read`, use concurrency groups that cancel superseded
@@ -44,7 +41,7 @@ The project uses `uv` for dependency management and environment synchronization 
 
 ## Core Testing and Linting (ci.yml)
 
-The `test-and-lint` job is the primary gatekeeper for code quality. Since [#54](https://github.com/rmems/combine-for-AI/pull/54) (`57b8395`) it runs as a matrix, `Tests and lint (core)` and `Tests and lint (plots)`, so the optional Matplotlib rendering path is tested too:
+The `test-and-lint` job is the primary gatekeeper for code quality. Since [#54](https://github.com/rmems/peira/pull/54) (`57b8395`) it runs as a matrix, `Tests and lint (core)` and `Tests and lint (plots)`, so the optional Matplotlib rendering path is tested too:
 
 1. **Environment Setup**: Installs `uv` 0.6.x and syncs with `uv sync --frozen` (core) or `uv sync --frozen --extra plots` (plots), Python from `.python-version`.
 2. **Ruff lint**: `uv run ruff check .` — the rule set is pinned explicitly in `pyproject.toml` (`E4/E7/E9/F/W/B/C4/PIE`; import sorting `I` deliberately excluded for a later mechanical pass), so a ruff upgrade cannot silently widen or narrow the gate.
@@ -122,6 +119,5 @@ The workflow accepts three optional inputs:
 ---
 
 *Last updated: 2026-10-15*
-*Updated by: Wiki Keeper (Grok Bot), written from the code*
 *Sources: package tip `3a48964` (main @ 0.1.0). Earlier page body mirrored from Devin DeepWiki (`597d9c7c`); statements re-checked against the code at `3a48964` where the code changed.*
 *Former names: repo `NFL-combine-for-AI` → `rmems/combine-for-AI`; package `nfl-combine-for-ai` → `combine-for-ai` (module `nfl_combine_for_ai` → `combine_for_ai`)*

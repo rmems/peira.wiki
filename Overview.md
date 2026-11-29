@@ -1,8 +1,8 @@
 # Overview
 
-Neutral benchmark harness for AI model quantization experiments (**combine-for-AI**).
+Neutral benchmark harness for AI model quantization experiments (**peira**).
 
-> **Renames:** repo `NFL-combine-for-AI` → **`rmems/combine-for-AI`**; distribution name and console script `nfl-combine-for-ai` → **`combine-for-ai`**; Python module `nfl_combine_for_ai` → **`combine_for_ai`** (#27).
+> The GitHub repository is now `rmems/peira`. At the pinned main revision, the Python distribution and command use `combine-for-ai`, and imports use `combine_for_ai`.
 
 ## Hub map
 
@@ -23,14 +23,12 @@ Neutral benchmark harness for AI model quantization experiments (**combine-for-A
 
 | Role | Credit |
 |------|--------|
-| Wiki maintenance | **Wiki Keeper (Grok Bot)** (2026-10-15 refresh, from the code); earlier mirror by Grok Build: Grok 4.5 (high) |
 | Generated outline & page body | **Devin DeepWiki** ([open](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)) |
-| Package source of truth | https://github.com/rmems/combine-for-AI @ `3a48964` |
+| Package source of truth | https://github.com/rmems/peira @ `3a48964` |
 
 ---
 
 *Last updated: 2026-10-15*
-*Updated by: Wiki Keeper (Grok Bot), written from the code*
 *DeepWiki (cross-check only): Devin · commit `597d9c7c` (2026-06-19T03:47:17.686283)*
 *Package tip reference: `3a48964` (main @ 0.1.0)*
 *Former name: `NFL-combine-for-AI`; former package `nfl-combine-for-ai`*

@@ -1,4 +1,4 @@
-**combine-for-AI**
+**peira**
 
 [Home](Home)
 - [Overview](Overview)
@@ -30,6 +30,5 @@
 - [Glossary](8-Glossary)
 
 ---
-*Wiki Keeper (Grok Bot), 2026-10-15*
 *tip `3a48964`*
 *was `NFL-combine-for-AI` / pkg `nfl-combine-for-ai`*

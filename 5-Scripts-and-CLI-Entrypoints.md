@@ -1,5 +1,4 @@
 <!-- DeepWiki source=rmems/combine-for-AI branch=main locale=en commit=597d9c7c generated_at=2026-06-19T03:47:17.686283 -->
-<!-- Mirrored into GitHub wiki by Grok Build: Grok 4.5 (high); Devin DeepWiki https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main -->
 
 # Scripts and CLI Entrypoints
 
@@ -8,17 +7,15 @@
 
 The following files were used as context for generating this wiki page:
 
-- [benchmarks/cli.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)
-- [scripts/benchmark.py](https://github.com/rmems/combine-for-AI/blob/main/scripts/benchmark.py)
-- [scripts/run_artifact_smoke.py](https://github.com/rmems/combine-for-AI/blob/main/scripts/run_artifact_smoke.py)
-- [scripts/run_smoke_benchmark.py](https://github.com/rmems/combine-for-AI/blob/main/scripts/run_smoke_benchmark.py)
-- [scripts/run_smoke_benchmark.sh](https://github.com/rmems/combine-for-AI/blob/main/scripts/run_smoke_benchmark.sh)
+- [benchmarks/cli.py](https://github.com/rmems/peira/blob/main/benchmarks/cli.py)
+- [scripts/benchmark.py](https://github.com/rmems/peira/blob/main/scripts/benchmark.py)
+- [scripts/run_artifact_smoke.py](https://github.com/rmems/peira/blob/main/scripts/run_artifact_smoke.py)
+- [scripts/run_smoke_benchmark.py](https://github.com/rmems/peira/blob/main/scripts/run_smoke_benchmark.py)
+- [scripts/run_smoke_benchmark.sh](https://github.com/rmems/peira/blob/main/scripts/run_smoke_benchmark.sh)
 
 </details>
 
-
-
-This page provides a technical reference for the user-facing scripts and Command Line Interface (CLI) entrypoints in the `combine-for-AI` repository. These scripts serve as the primary interface for orchestrating full benchmark suites, validating specific model artifacts via manifests, and performing lightweight smoke tests to verify environment integrity.
+This page provides a technical reference for the user-facing scripts and Command Line Interface (CLI) entrypoints in the `peira` repository. These scripts serve as the primary interface for orchestrating full benchmark suites, validating specific model artifacts via manifests, and performing lightweight smoke tests to verify environment integrity.
 
 ## Entrypoint Overview
 
@@ -57,25 +54,25 @@ graph TD
     style A stroke-width:2px
     style D stroke-width:2px
 ```
-Sources: `[scripts/benchmark.py:1-11](https://github.com/rmems/combine-for-AI/blob/main/scripts/benchmark.py)`, `[benchmarks/cli.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`, `[benchmarks/runner.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/runner.py)`
+Sources: `[scripts/benchmark.py:1-11](https://github.com/rmems/peira/blob/main/scripts/benchmark.py)`, `[benchmarks/cli.py](https://github.com/rmems/peira/blob/main/benchmarks/cli.py)`, `[benchmarks/runner.py](https://github.com/rmems/peira/blob/main/benchmarks/runner.py)`
 
 ---
 
 ## Full Benchmark Entrypoint
 
-The primary script for executing a comprehensive benchmark suite is `scripts/benchmark.py`. It acts as a thin wrapper around the `benchmarks.cli` module to ensure the repository root is included in the Python path `[scripts/benchmark.py:4-10](https://github.com/rmems/combine-for-AI/blob/main/scripts/benchmark.py)`.
+The primary script for executing a comprehensive benchmark suite is `scripts/benchmark.py`. It acts as a thin wrapper around the `benchmarks.cli` module to ensure the repository root is included in the Python path `[scripts/benchmark.py:4-10](https://github.com/rmems/peira/blob/main/scripts/benchmark.py)`.
 
 ### Implementation Details
 The `benchmarks/cli.py` module defines the `parse_args` function which handles the following parameters:
-*   `--config`: Required path to a JSON configuration file defining models, datasets, and quantization profiles `[benchmarks/cli.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`.
-*   `--output-dir`: Destination for generated reports, defaulting to `reports` `[benchmarks/cli.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`.
-*   `--formats`: Comma-separated string (e.g., "json,csv") defining output serialization `[benchmarks/cli.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`.
-*   `--seed`: Optional integer to override the random number generator seed for reproducibility `[benchmarks/cli.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`.
+*   `--config`: Required path to a JSON configuration file defining models, datasets, and quantization profiles `[benchmarks/cli.py](https://github.com/rmems/peira/blob/main/benchmarks/cli.py)`.
+*   `--output-dir`: Destination for generated reports, defaulting to `reports` `[benchmarks/cli.py](https://github.com/rmems/peira/blob/main/benchmarks/cli.py)`.
+*   `--formats`: Comma-separated string (e.g., "json,csv") defining output serialization `[benchmarks/cli.py](https://github.com/rmems/peira/blob/main/benchmarks/cli.py)`.
+*   `--seed`: Optional integer to override the random number generator seed for reproducibility `[benchmarks/cli.py](https://github.com/rmems/peira/blob/main/benchmarks/cli.py)`.
 *   `--corinth-canal-dir`: Optional corinth-canal SAAQ run directory (`latent_telemetry.csv`, `summary.json`, `run_manifest.json`); overrides `telemetry.corinth_canal_dir` / `telemetry.corinth_canal_path` in the config. Missing files are skipped.
 
-The `main()` function invokes `run_benchmarks()` from the runner module, passing the parsed configuration, output preferences, and `corinth_canal_dir` `[benchmarks/cli.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`.
+The `main()` function invokes `run_benchmarks()` from the runner module, passing the parsed configuration, output preferences, and `corinth_canal_dir` `[benchmarks/cli.py](https://github.com/rmems/peira/blob/main/benchmarks/cli.py)`.
 
-Sources: `[scripts/benchmark.py:1-11](https://github.com/rmems/combine-for-AI/blob/main/scripts/benchmark.py)`, `[benchmarks/cli.py](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/cli.py)`
+Sources: `[scripts/benchmark.py:1-11](https://github.com/rmems/peira/blob/main/scripts/benchmark.py)`, `[benchmarks/cli.py](https://github.com/rmems/peira/blob/main/benchmarks/cli.py)`
 
 ---
 
@@ -85,12 +82,12 @@ The `scripts/run_artifact_smoke.py` script is designed for manifest-driven valid
 
 ### Path Normalization and CWD Management
 Because this script is often called from external automation, it performs rigorous path normalization:
-1.  It captures the caller's current working directory (CWD) `[scripts/run_artifact_smoke.py:30](https://github.com/rmems/combine-for-AI/blob/main/scripts/run_artifact_smoke.py)`.
-2.  It resolves relative paths for the `--dataset` and `--output-dir` arguments against the caller's CWD `[scripts/run_artifact_smoke.py:32-36](https://github.com/rmems/combine-for-AI/blob/main/scripts/run_artifact_smoke.py)`.
-3.  It changes the process CWD to the `REPO_ROOT` before execution to ensure internal relative imports and resource discovery function correctly `[scripts/run_artifact_smoke.py:37-38](https://github.com/rmems/combine-for-AI/blob/main/scripts/run_artifact_smoke.py)`.
+1.  It captures the caller's current working directory (CWD) `[scripts/run_artifact_smoke.py:30](https://github.com/rmems/peira/blob/main/scripts/run_artifact_smoke.py)`.
+2.  It resolves relative paths for the `--dataset` and `--output-dir` arguments against the caller's CWD `[scripts/run_artifact_smoke.py:32-36](https://github.com/rmems/peira/blob/main/scripts/run_artifact_smoke.py)`.
+3.  It changes the process CWD to the `REPO_ROOT` before execution to ensure internal relative imports and resource discovery function correctly `[scripts/run_artifact_smoke.py:37-38](https://github.com/rmems/peira/blob/main/scripts/run_artifact_smoke.py)`.
 
 ### Implementation
-The script calls `run_artifact_smoke()` from the `benchmarks.artifact_smoke` module `[scripts/run_artifact_smoke.py:39-46](https://github.com/rmems/combine-for-AI/blob/main/scripts/run_artifact_smoke.py)`. It inspects the returned payload and triggers a `SystemExit(1)` if the validation status is not "success", allowing CI/CD pipelines to fail immediately on artifact errors `[scripts/run_artifact_smoke.py:48-49](https://github.com/rmems/combine-for-AI/blob/main/scripts/run_artifact_smoke.py)`.
+The script calls `run_artifact_smoke()` from the `benchmarks.artifact_smoke` module `[scripts/run_artifact_smoke.py:39-46](https://github.com/rmems/peira/blob/main/scripts/run_artifact_smoke.py)`. It inspects the returned payload and triggers a `SystemExit(1)` if the validation status is not "success", allowing CI/CD pipelines to fail immediately on artifact errors `[scripts/run_artifact_smoke.py:48-49](https://github.com/rmems/peira/blob/main/scripts/run_artifact_smoke.py)`.
 
 **Artifact Smoke Logic**
 ```mermaid
@@ -111,7 +108,7 @@ graph LR
     STATUS -- "No" --> EXIT["sys.exit(1)"]
     STATUS -- "Yes" --> DONE["Exit 0"]
 ```
-Sources: `[scripts/run_artifact_smoke.py:14-53](https://github.com/rmems/combine-for-AI/blob/main/scripts/run_artifact_smoke.py)`, `[benchmarks/artifact_smoke.py:1-50](https://github.com/rmems/combine-for-AI/blob/main/benchmarks/artifact_smoke.py)`
+Sources: `[scripts/run_artifact_smoke.py:14-53](https://github.com/rmems/peira/blob/main/scripts/run_artifact_smoke.py)`, `[benchmarks/artifact_smoke.py:1-50](https://github.com/rmems/peira/blob/main/benchmarks/artifact_smoke.py)`
 
 ---
 
@@ -120,11 +117,11 @@ Sources: `[scripts/run_artifact_smoke.py:14-53](https://github.com/rmems/combine
 `scripts/run_smoke_benchmark.py` is a developer utility for verifying the entire harness without requiring external datasets or pre-existing configuration files.
 
 ### Key Features
-*   **Ephemeral Data**: It creates a `tempfile.TemporaryDirectory` to house a dummy `.jsonl` dataset and a generated `.json` config `[scripts/run_smoke_benchmark.py:41-44](https://github.com/rmems/combine-for-AI/blob/main/scripts/run_smoke_benchmark.py)`.
-*   **Mock Backend**: The generated config explicitly uses the `mock` backend and `smoke-model` name to avoid heavy hardware requirements `[scripts/run_smoke_benchmark.py:54](https://github.com/rmems/combine-for-AI/blob/main/scripts/run_smoke_benchmark.py)`.
-*   **Multi-Quantization**: By default, it tests both `fp16` and `awq` profiles to verify the iteration logic in the runner `[scripts/run_smoke_benchmark.py:55](https://github.com/rmems/combine-for-AI/blob/main/scripts/run_smoke_benchmark.py)`.
+*   **Ephemeral Data**: It creates a `tempfile.TemporaryDirectory` to house a dummy `.jsonl` dataset and a generated `.json` config `[scripts/run_smoke_benchmark.py:41-44](https://github.com/rmems/peira/blob/main/scripts/run_smoke_benchmark.py)`.
+*   **Mock Backend**: The generated config explicitly uses the `mock` backend and `smoke-model` name to avoid heavy hardware requirements `[scripts/run_smoke_benchmark.py:54](https://github.com/rmems/peira/blob/main/scripts/run_smoke_benchmark.py)`.
+*   **Multi-Quantization**: By default, it tests both `fp16` and `awq` profiles to verify the iteration logic in the runner `[scripts/run_smoke_benchmark.py:55](https://github.com/rmems/peira/blob/main/scripts/run_smoke_benchmark.py)`.
 
-Sources: `[scripts/run_smoke_benchmark.py:38-80](https://github.com/rmems/combine-for-AI/blob/main/scripts/run_smoke_benchmark.py)`
+Sources: `[scripts/run_smoke_benchmark.py:38-80](https://github.com/rmems/peira/blob/main/scripts/run_smoke_benchmark.py)`
 
 ---
 
@@ -133,11 +130,11 @@ Sources: `[scripts/run_smoke_benchmark.py:38-80](https://github.com/rmems/combin
 For environments where `uv` is the preferred package manager, `scripts/run_smoke_benchmark.sh` provides a robust wrapper around the artifact smoke script.
 
 ### Shell Implementation Details
-1.  **Argument Handling**: It requires at least one argument (the manifest path) `[scripts/run_smoke_benchmark.sh:4-7](https://github.com/rmems/combine-for-AI/blob/main/scripts/run_smoke_benchmark.sh)`.
-2.  **Path Resolution**: It uses `realpath` (or a Python fallback) to convert the manifest path to an absolute path before changing directories `[scripts/run_smoke_benchmark.sh:12-16](https://github.com/rmems/combine-for-AI/blob/main/scripts/run_smoke_benchmark.sh)`.
-3.  **Environment Isolation**: It executes the underlying Python script via `uv run python`, ensuring that dependencies are managed according to the project's `pyproject.toml` `[scripts/run_smoke_benchmark.sh:22](https://github.com/rmems/combine-for-AI/blob/main/scripts/run_smoke_benchmark.sh)`.
+1.  **Argument Handling**: It requires at least one argument (the manifest path) `[scripts/run_smoke_benchmark.sh:4-7](https://github.com/rmems/peira/blob/main/scripts/run_smoke_benchmark.sh)`.
+2.  **Path Resolution**: It uses `realpath` (or a Python fallback) to convert the manifest path to an absolute path before changing directories `[scripts/run_smoke_benchmark.sh:12-16](https://github.com/rmems/peira/blob/main/scripts/run_smoke_benchmark.sh)`.
+3.  **Environment Isolation**: It executes the underlying Python script via `uv run python`, ensuring that dependencies are managed according to the project's `pyproject.toml` `[scripts/run_smoke_benchmark.sh:22](https://github.com/rmems/peira/blob/main/scripts/run_smoke_benchmark.sh)`.
 
-Sources: `[scripts/run_smoke_benchmark.sh:1-23](https://github.com/rmems/combine-for-AI/blob/main/scripts/run_smoke_benchmark.sh)`
+Sources: `[scripts/run_smoke_benchmark.sh:1-23](https://github.com/rmems/peira/blob/main/scripts/run_smoke_benchmark.sh)`
 
 ---
 
@@ -170,8 +167,7 @@ python scripts/import_goz_experiment.py \
 | `--formats` | `json,csv` | Output formats |
 | `--run-id` | (timestamped) | Optional run id |
 
-Sources: `[scripts/import_goz_experiment.py](https://github.com/rmems/combine-for-AI/blob/main/scripts/import_goz_experiment.py)`, `[src/combine_for_ai/goz_import.py](https://github.com/rmems/combine-for-AI/blob/main/src/combine_for_ai/goz_import.py)`
-
+Sources: `[scripts/import_goz_experiment.py](https://github.com/rmems/peira/blob/main/scripts/import_goz_experiment.py)`, `[src/combine_for_ai/goz_import.py](https://github.com/rmems/peira/blob/main/src/combine_for_ai/goz_import.py)`
 
 ---
 
@@ -226,6 +222,5 @@ python scripts/compare_runs.py \
 ---
 
 *Last updated: 2026-10-15*
-*Updated by: Wiki Keeper (Grok Bot), written from the code*
 *Sources: package tip `3a48964` (main @ 0.1.0). Earlier page body mirrored from Devin DeepWiki (`597d9c7c`); statements re-checked against the code at `3a48964` where the code changed.*
 *Former names: repo `NFL-combine-for-AI` → `rmems/combine-for-AI`; package `nfl-combine-for-ai` → `combine-for-ai` (module `nfl_combine_for_ai` → `combine_for_ai`)*
