@@ -1,6 +1,8 @@
-![peira banner](images/banner.jpg)
-
 # peira
+
+![A controlled comparison bench with matched lanes carrying test blocks into a shared measurement grid](assets/wiki-cover.png)
+
+*Wiki cover illustration by Codex (OpenAI).*
 
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/combine-for-AI?branch=main)
 
